@@ -1,0 +1,5 @@
+# Allowlist: only the website source is published.
+/*
+!/.gitignore
+!/site/
+!/src/
