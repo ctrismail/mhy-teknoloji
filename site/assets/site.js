@@ -4,6 +4,25 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const desktop = matchMedia('(min-width: 64rem)');
 
+  // First-load intro: logo glows in, then the curtain lifts. Once per browser session, home page only.
+  if (!calm && $('.hero')) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('mhy-intro') === '1'; sessionStorage.setItem('mhy-intro', '1'); } catch { /* storage blocked */ }
+    if (!seen) {
+      const src = $('.brand img').getAttribute('src').replace('logo-mark.png', 'logo-full.png').replace(/\?v=\w+/, '');
+      const intro = document.createElement('div');
+      intro.className = 'intro-screen';
+      intro.setAttribute('aria-hidden', 'true');
+      intro.innerHTML = `<div class="il"><img src="${src}" alt=""><span class="ib"></span></div>`;
+      document.body.prepend(intro);
+      document.documentElement.classList.add('has-intro');
+      document.documentElement.classList.remove('intro-pending');
+      setTimeout(() => intro.remove(), 2500);
+    }
+  }
+
+  document.documentElement.classList.remove('intro-pending');
+
   // Word-by-word headline reveal; screen readers get the plain text.
   $$('[data-split]').forEach((h) => {
     const text = h.textContent.trim();

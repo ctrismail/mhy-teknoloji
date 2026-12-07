@@ -87,7 +87,7 @@ function render(L) {
 <link rel="apple-touch-icon" href="${b}assets/img/apple-touch-icon.png">
 <link rel="preload" href="${b}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{var p=location.pathname;if((p.slice(-1)==='/'||p.slice(-10)==='index.html')&&!sessionStorage.getItem('mhy-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro-pending')}catch(e){}})(document.documentElement)</script>
 </head>
 <body data-lang="${L.lang}">${header(cur, file)}
 <main id="icerik">${body}</main>${footer}
@@ -160,7 +160,7 @@ function render(L) {
   </div>
 </section>
 
-<section class="sec mission">
+<section class="sec light mission">
   <div class="wrap mission-in">
     <h2 data-rv>${H.missionTitle}</h2>
     <p class="lead" data-rv>${H.mission}</p>
@@ -181,7 +181,7 @@ function render(L) {
   </div>
 </section>
 
-<section class="sec">
+<section class="sec light">
   <div class="wrap">
     <div class="sec-h">${kicker(H.stepsKicker)}<h2 data-rv>${H.stepsTitle}</h2></div>
     ${steps}
@@ -195,7 +195,7 @@ function render(L) {
   </div>
 </section>
 
-<section class="brands">
+<section class="brands light">
   <div class="wrap brands-in">
     <div>${kicker(H.brandsKicker)}<h2 data-rv>${H.brandsTitle}</h2><p class="muted" data-rv>${H.brandsText}</p></div>
     <ul class="blist" data-rv>${brands.map((x) => `<li>${x}</li>`).join('')}<li class="bmore">${H.brandsMore}</li></ul>
@@ -235,7 +235,7 @@ ${ctaBand}` });
     const intDiagram = s.slug === 'sistem-entegrasyonu' ? `<section class="sec deep"><div class="wrap int"><div>${kicker(L.home.intKicker)}<h2 data-rv>${L.home.intTitle}</h2>${steps.replace('class="steps"', 'class="steps compact"')}</div>${integrationDiagram()}</div></section>` : '';
     page({
       file: `${s.slug}.html`, cur: 'services', title: s.nav, desc: s.short, body: pageHero(s.img, s.alt, `<a href="hizmetlerimiz.html">${ui.services}</a><span aria-hidden="true">/</span>${s.nav}`, s.h1, '') + `
-<section class="sec">
+<section class="sec light">
   <div class="wrap intro">
     <div><p class="lead strong" data-rv>${intro[0]}</p><p class="muted" data-rv>${intro[1]}</p></div>
     <div class="needs" data-rv><h2>${ui.needTitle}</h2><ul>${s.needs.map((x) => `<li>${check}<span>${x}</span></li>`).join('')}</ul></div>
@@ -255,7 +255,7 @@ ${ctaBand}` });
   const A = L.about;
   page({
     file: 'hakkimizda.html', cur: 'about', title: A.title, desc: A.desc, body: pageHero('about', '', A.title, A.h1, A.lead) + `
-<section class="sec"><div class="wrap intro">
+<section class="sec light"><div class="wrap intro">
   <div>${A.body.map((p, i) => `<p class="${i ? 'muted' : 'lead strong'}" data-rv>${p}</p>`).join('')}</div>
   <blockquote class="goal" data-rv><p class="kicker">${A.goalKicker}</p><p>${A.goal}</p></blockquote>
 </div></section>
@@ -279,7 +279,7 @@ ${ctaBand}` });
   // ---------- Legal ----------
   [['kvkk.html', ui.kvkk], ['gizlilik.html', ui.privacy]].forEach(([file, title]) => page({
     file, title, cur: '', desc: `MHY Teknoloji ${title}`, body: pageHero('legal', '', title, title, L.legal.lead) + `
-<section class="sec"><div class="wrap prose"><h2>${L.legal.heads}</h2><ul>${L.legal.items.map((x) => `<li>${check}${x}</li>`).join('')}</ul></div></section>` }));
+<section class="sec light"><div class="wrap prose"><h2>${L.legal.heads}</h2><ul>${L.legal.items.map((x) => `<li>${check}${x}</li>`).join('')}</ul></div></section>` }));
 }
 
 Object.values(langs).forEach(render);
