@@ -269,7 +269,7 @@ ${ctaBand}` });
   // ---------- Contact ----------
   const C = L.contactPage;
   page({
-    file: 'iletisim.html', cur: 'contact', title: C.title, desc: C.desc, body: pageHero('network', '', C.title, C.h1, C.lead) + `
+    file: 'iletisim.html', cur: 'contact', title: C.title, desc: C.desc, body: pageHero('contact', '', C.title, C.h1, C.lead) + `
 <section class="sec quote" id="form"><div class="wrap split2">
   <div class="cinfo"><h2>${C.infoTitle}</h2><dl><dt>${ui.phone}</dt><dd>${ph(c.phone)}</dd><dt>${ui.email}</dt><dd>${ph(c.email)}</dd><dt>${ui.address}</dt><dd>${ph(c.address)}</dd><dt>${ui.hours}</dt><dd>${ph(c.hours)}</dd></dl></div>
   <div><h2 class="form-title">${L.form.title}</h2>${form('')}</div>
@@ -277,7 +277,7 @@ ${ctaBand}` });
 
   // ---------- Legal ----------
   [['kvkk.html', ui.kvkk], ['gizlilik.html', ui.privacy]].forEach(([file, title]) => page({
-    file, title, cur: '', desc: `MHY Teknoloji ${title}`, body: pageHero('storage', '', title, title, L.legal.lead) + `
+    file, title, cur: '', desc: `MHY Teknoloji ${title}`, body: pageHero('legal', '', title, title, L.legal.lead) + `
 <section class="sec"><div class="wrap prose"><h2>${L.legal.heads}</h2><ul>${L.legal.items.map((x) => `<li>${check}${x}</li>`).join('')}</ul></div></section>` }));
 }
 

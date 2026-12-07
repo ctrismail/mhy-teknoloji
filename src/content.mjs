@@ -147,7 +147,7 @@ const tr = {
         "Verilerinizi yedekliyor, olası bir felakete karşı iş sürekliliğinizi planlıyoruz.",
       ],
       groups: [
-        { id: "sanallastirma", img: "hero", alt: "Veri merkezinde çalışan uzmanlar", t: "Sanallaştırma", d: "Fiziksel kaynaklarınızı daha verimli, esnek ve merkezi şekilde kullanmanız için.", items: ["Sunucu Sanallaştırma", "Masaüstü Sanallaştırma", "Uygulama Sanallaştırma", "Network Sanallaştırma", "Depolama Sanallaştırma"] },
+        { id: "sanallastirma", img: "virtual", alt: "Veri merkezinde çalışan uzmanlar", t: "Sanallaştırma", d: "Fiziksel kaynaklarınızı daha verimli, esnek ve merkezi şekilde kullanmanız için.", items: ["Sunucu Sanallaştırma", "Masaüstü Sanallaştırma", "Uygulama Sanallaştırma", "Network Sanallaştırma", "Depolama Sanallaştırma"] },
         { id: "depolama", img: "storage", alt: "Açık sabit disk mekanizması", t: "Depolama ve Yedekleme", d: "Veri büyüklüğünüze ve performans ihtiyacınıza uygun depolama ve yedekleme altyapıları.", items: ["Kurumsal Depolama Sistemleri", "Veri Yedekleme Çözümleri", "Merkezi Depolama Altyapıları", "Veri Replikasyonu"] },
         { id: "felaket-kurtarma", img: "datahall", alt: "Veri merkezi koridoru", t: "Felaket Kurtarma ve İş Sürekliliği", d: "Ciddi kesinti veya olağanüstü durumlarda operasyonlarınızın sürmesi için.", items: ["Felaket Kurtarma Merkezi", "İkincil Veri Merkezi Çözümleri", "Uzak Sunucu Yedekleme", "Veri Replikasyonu", "İş Sürekliliği Planlaması"] },
       ],
@@ -326,7 +326,7 @@ const en = {
         "We back up your data and plan your business continuity against a possible disaster.",
       ],
       groups: [
-        { id: "sanallastirma", img: "hero", alt: "Specialists working in a data center", t: "Virtualization", d: "Use your physical resources more efficiently, flexibly and centrally.", items: ["Server Virtualization", "Desktop Virtualization", "Application Virtualization", "Network Virtualization", "Storage Virtualization"] },
+        { id: "sanallastirma", img: "virtual", alt: "Specialists working in a data center", t: "Virtualization", d: "Use your physical resources more efficiently, flexibly and centrally.", items: ["Server Virtualization", "Desktop Virtualization", "Application Virtualization", "Network Virtualization", "Storage Virtualization"] },
         { id: "depolama", img: "storage", alt: "Open hard disk mechanism", t: "Storage and Backup", d: "Storage and backup infrastructures that fit your data volume and performance needs.", items: ["Enterprise Storage Systems", "Data Backup Solutions", "Centralized Storage Infrastructure", "Data Replication"] },
         { id: "felaket-kurtarma", img: "datahall", alt: "Data center aisle", t: "Disaster Recovery and Business Continuity", d: "Keep your operations running during serious outages or emergencies.", items: ["Disaster Recovery Center", "Secondary Data Center Solutions", "Remote Server Backup", "Data Replication", "Business Continuity Planning"] },
       ],
