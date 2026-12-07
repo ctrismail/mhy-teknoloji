@@ -4,6 +4,10 @@ export const contact = {
   en: { phone: "[Phone number]", email: "[Email address]", address: "[Company address]", hours: "[Working hours]" },
 };
 
+// Form submissions go to this address via FormSubmit (formsubmit.co). Empty = form only validates.
+// The first real submission sends an activation email to this address; click it once to start delivery.
+export const formEmail = "";
+
 export const brands = ["Dell", "HPE", "Lenovo"];
 
 const tr = {
@@ -23,7 +27,7 @@ const tr = {
     other: "Diğer", message: "Mesajınız", messagePh: "İhtiyacınızı kısaca anlatın: mevcut yapınız, hedefiniz, zamanlamanız.",
     consent: (href) => `<a href="${href}">KVKK Aydınlatma Metni</a>'ni okudum, talebimin değerlendirilmesi için benimle iletişime geçilmesini kabul ediyorum.`,
     submit: "Talebi Gönder", required: "Bu alan zorunludur.", invalidEmail: "Geçerli bir e-posta adresi girin.", consentErr: "Devam etmek için metni onaylayın.",
-    ok: "Bilgileriniz doğrulandı. Bu ön çalışma sürümünde form henüz gönderim yapmıyor.",
+    ok: "Bilgileriniz doğrulandı. Bu ön çalışma sürümünde form henüz gönderim yapmıyor.", sending: "Gönderiliyor...", sent: "Talebiniz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.", fail: "Gönderim başarısız oldu. Lütfen tekrar deneyin veya bize e-posta ile ulaşın.", subject: "Web sitesi teklif talebi",
   },
   home: {
     title: "Kurumsal Teknoloji Çözümleri", desc: "MHY Teknoloji; IT donanım, sunucu ve altyapı, bulut, veri merkezi, yazılım ve sistem entegrasyonu çözümleri sunar.",
@@ -202,7 +206,7 @@ const en = {
     other: "Other", message: "Your message", messagePh: "Briefly describe your needs: current setup, goals and timeline.",
     consent: (href) => `I have read the <a href="${href}">Privacy Notice</a> and agree to be contacted about my request.`,
     submit: "Send Request", required: "This field is required.", invalidEmail: "Enter a valid email address.", consentErr: "Please accept to continue.",
-    ok: "Your details are valid. In this preview version the form does not send yet.",
+    ok: "Your details are valid. In this preview version the form does not send yet.", sending: "Sending...", sent: "Your request has reached us. We will get back to you shortly.", fail: "Sending failed. Please try again or contact us by email.", subject: "Website quote request",
   },
   home: {
     title: "Enterprise Technology Solutions", desc: "MHY Teknoloji provides IT hardware, server and infrastructure, cloud, data center, software and system integration solutions.",

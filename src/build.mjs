@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { langs, contact, brands } from './content.mjs';
+import { langs, contact, brands, formEmail } from './content.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const SITE = 'https://ctrismail.github.io/mhy-teknoloji/';
@@ -132,7 +132,8 @@ function render(L) {
   const form = (selected) => {
     const f = L.form;
     return `
-<form class="form" data-form novalidate data-msg-required="${f.required}" data-msg-email="${f.invalidEmail}" data-msg-consent="${f.consentErr}" data-msg-ok="${f.ok}">
+<form class="form" data-form novalidate data-msg-required="${f.required}" data-msg-email="${f.invalidEmail}" data-msg-consent="${f.consentErr}" data-msg-ok="${f.ok}" data-msg-sending="${f.sending}" data-msg-sent="${f.sent}" data-msg-fail="${f.fail}"${formEmail ? ` data-endpoint="https://formsubmit.co/ajax/${formEmail}"` : ''}>
+  <input type="hidden" name="_subject" value="${f.subject}"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="fld"><label for="ad">${f.name} <em>*</em></label><input id="ad" name="ad" required autocomplete="name"><small class="err"></small></div>
   <div class="fld"><label for="firma">${f.company} <em>*</em></label><input id="firma" name="firma" required autocomplete="organization"><small class="err"></small></div>
   <div class="fld"><label for="eposta">${f.email} <em>*</em></label><input id="eposta" name="eposta" type="email" required autocomplete="email"><small class="err"></small></div>
@@ -190,7 +191,7 @@ function render(L) {
 
 <section class="sec about-band">
   <div class="wrap about-in">
-    <div class="about-img" data-rv>${pic(b, 'about', L.lang === 'tr' ? 'Ofiste bilgisayar başında çalışan ekip' : 'Team working at computers in an office', { sizes: '(min-width: 64rem) 45vw, 100vw' })}</div>
+    <div class="about-img" data-rv>${pic(b, 'about', L.lang === 'tr' ? 'Işıklı veri merkezi koridoru ve sunucu sıraları' : 'Lit data center corridor with server rows', { sizes: '(min-width: 64rem) 45vw, 100vw' })}</div>
     <div>${kicker(ui.about)}<h2 data-rv>${L.about.h1}</h2><p class="lead" data-rv>${L.about.lead}</p><p class="muted" data-rv>${L.about.homeShort}</p><a class="tlink" data-rv href="hakkimizda.html">${ui.about}${arrow}</a></div>
   </div>
 </section>
