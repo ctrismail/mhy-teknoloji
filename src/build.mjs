@@ -1,258 +1,285 @@
-// Generates the static pages into /site. Run: node src/build.mjs
-import { writeFileSync } from 'node:fs';
+// Generates the static site: Turkish pages in /site, English pages in /site/en. Run: node src/build.mjs
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contact, services, infra, steps, brandsHome, brandsAll } from './content.mjs';
-import { diagrams } from './diagrams.mjs';
+import { langs, contact, brands } from './content.mjs';
 
-const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
-const arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>';
-const logo = '<svg class="logo" viewBox="0 0 200 76" aria-hidden="true"><path class="lg" d="M2 54V6h10l18 20L48 6h10v48H47V22L30 41 13 22v32zM66 6h11v20h22V6h11v48H99V36H77v18H66zM116 6h13l14 18v30h-6V33z"/><path class="lb" d="M157 6h13l-21 27v21h-6V24z"/><path class="lo" pathLength="1" d="M2 68c78 6 166 2 192-56"/></svg>';
-const ph = (v) => `<span class="ph">${v}</span>`;
-const tag = (n, t) => `<p class="utag"><b>U${String(n).padStart(2, '0')}</b>${t}</p>`;
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
+const SITE = 'https://ctrismail.github.io/mhy-teknoloji/';
 
-const header = (cur) => `
-<a class="skip" href="#icerik">İçeriğe geç</a>
+// Remove previously generated pages so renamed pages do not linger.
+for (const dir of [root, join(root, 'en')]) {
+  try { readdirSync(dir).filter((f) => f.endsWith('.html')).forEach((f) => rmSync(join(dir, f))); } catch { /* first build */ }
+}
+mkdirSync(join(root, 'en'), { recursive: true });
+
+const arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7"/></svg>';
+const check = '<svg class="chk" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>';
+const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const orbit = '<svg class="orbit" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#1F8FFF" stop-opacity="0"/><stop offset=".55" stop-color="#3FA9FF"/><stop offset="1" stop-color="#9FD6FF" stop-opacity=".2"/></linearGradient></defs><path pathLength="1" d="M-40 330C260 410 900 300 1240 40" fill="none" stroke="url(#og)" stroke-width="2.5"/></svg>';
+
+const pic = (b, name, alt, { cls = '', eager = false, sizes = '100vw' } = {}) => `<picture class="${cls}"><source type="image/webp" srcset="${b}assets/photos/${name}-sm.webp 960w, ${b}assets/photos/${name}.webp 1920w" sizes="${sizes}"><img src="${b}assets/photos/${name}.jpg" srcset="${b}assets/photos/${name}-sm.jpg 960w, ${b}assets/photos/${name}.jpg 1920w" sizes="${sizes}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+const kicker = (t) => `<p class="kicker" data-rv>${t}</p>`;
+
+function render(L) {
+  const b = L.lang === 'tr' ? '' : '../';
+  const svc = Object.fromEntries(L.services.map((s) => [s.slug, s]));
+  const ph = (v) => `<span class="ph">${v}</span>`;
+  const c = contact[L.lang];
+  const { ui } = L;
+
+  const header = (cur, file) => `
+<a class="skip" href="#icerik">${ui.skip}</a>
 <header class="hd" data-hd>
   <div class="wrap hd-in">
-    <a class="brand" href="index.html" aria-label="MHY Teknoloji ana sayfa">${logo}<span>Teknoloji</span></a>
-    <button class="burger" data-burger aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menüyü aç</span></button>
-    <nav id="menu" class="nav" aria-label="Ana menü">
-      <a href="index.html" ${cur === 'index' ? 'aria-current="page"' : ''}>Ana Sayfa</a>
-      <a href="hakkimizda.html" ${cur === 'hakkimizda' ? 'aria-current="page"' : ''}>Hakkımızda</a>
-      <div class="has-mega" data-mega>
-        <button aria-expanded="false" aria-controls="mega" ${cur === 'hizmet' ? 'data-current' : ''}>Hizmetlerimiz<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-        <div class="mega" id="mega">
-          <div class="wrap mega-in">
-            <div><p class="mh">Ana hizmetler</p>${services.map((s) => `<a href="${s.slug}.html"><i>${s.code}</i>${s.nav}</a>`).join('')}</div>
-            <div><p class="mh">Server ve Altyapı Çözümleri</p>${infra.map((s) => `<a href="${s.slug}.html"><i>·</i>${s.nav}</a>`).join('')}</div>
-            <a class="mega-cta" href="hizmetlerimiz.html"><span>Tüm hizmetleri tek ekranda görün</span>${arrow}</a>
+    <a class="brand" href="index.html" aria-label="MHY Teknoloji">
+      <img src="${b}assets/img/logo-mark.png" width="520" height="200" alt="">
+      <span>MHY <b>TEKNOLOJİ</b></span>
+    </a>
+    <button class="burger" data-burger aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr" data-open="${ui.menuOpen}" data-close="${ui.menuClose}">${ui.menuOpen}</span></button>
+    <nav id="menu" class="nav" aria-label="${ui.services}">
+      <a href="index.html" ${cur === 'index' ? 'aria-current="page"' : ''}>${ui.home}</a>
+      <a href="hakkimizda.html" ${cur === 'about' ? 'aria-current="page"' : ''}>${ui.about}</a>
+      <div class="dd" data-dd>
+        <button aria-expanded="false" aria-controls="dd-panel" ${cur === 'services' ? 'data-current' : ''}>${ui.services}${chev}</button>
+        <div class="dd-panel" id="dd-panel">
+          <div class="wrap dd-in">
+            <ul>${L.services.map((s) => `<li><a href="${s.slug}.html"><span>${s.nav}</span><small>${s.short}</small></a></li>`).join('')}</ul>
+            <a class="dd-all" href="hizmetlerimiz.html">${ui.allServices}${arrow}</a>
           </div>
         </div>
       </div>
-      <a href="is-ortaklarimiz.html" ${cur === 'ortak' ? 'aria-current="page"' : ''}>İş Ortaklarımız</a>
-      <a href="iletisim.html" ${cur === 'iletisim' ? 'aria-current="page"' : ''}>İletişim</a>
-      <a class="btn btn-sm" href="iletisim.html#form">Teklif Al</a>
+      <a href="iletisim.html" ${cur === 'contact' ? 'aria-current="page"' : ''}>${ui.contact}</a>
+      <a class="lang" href="${L.lang === 'tr' ? 'en/' : '../'}${file}" hreflang="${L.other}" lang="${L.other}" aria-label="${ui.langSwitch}"><span class="on">${L.label}</span><span>${L.otherLabel}</span></a>
+      <a class="btn btn-sm" href="iletisim.html#form">${ui.quote}</a>
     </nav>
   </div>
 </header>`;
 
-const footer = `
+  const footer = `
 <footer class="ft">
   <div class="wrap ft-grid">
-    <div class="ft-brand"><a class="brand" href="index.html" aria-label="MHY Teknoloji ana sayfa">${logo}<span>Teknoloji</span></a><p>Teknolojide güvenilir çözüm ortağınız.</p></div>
-    <div><h2>Hizmetler</h2>${services.map((s) => `<a href="${s.slug}.html">${s.nav}</a>`).join('')}</div>
-    <div><h2>Altyapı</h2>${infra.map((s) => `<a href="${s.slug}.html">${s.nav}</a>`).join('')}</div>
-    <div><h2>Kurumsal</h2><a href="hakkimizda.html">Hakkımızda</a><a href="is-ortaklarimiz.html">İş Ortaklarımız</a><a href="iletisim.html">İletişim</a></div>
-    <div><h2>İletişim</h2><p>${ph(contact.phone)}</p><p>${ph(contact.email)}</p><p>${ph(contact.address)}</p></div>
+    <div class="ft-brand"><img src="${b}assets/img/logo-full.png" width="900" height="421" alt="MHY Teknoloji" loading="lazy"><p>${ui.footerTag}</p></div>
+    <div><h2>${ui.services}</h2>${L.services.map((s) => `<a href="${s.slug}.html">${s.nav}</a>`).join('')}</div>
+    <div><h2>${ui.corporate}</h2><a href="hakkimizda.html">${ui.about}</a><a href="hizmetlerimiz.html">${ui.services}</a><a href="iletisim.html">${ui.contact}</a><a href="kvkk.html">${ui.kvkk}</a><a href="gizlilik.html">${ui.privacy}</a></div>
+    <div><h2>${ui.contact}</h2><p>${ph(c.phone)}</p><p>${ph(c.email)}</p><p>${ph(c.address)}</p></div>
   </div>
-  <div class="wrap ft-end"><span>© 2026 MHY Teknoloji</span><span><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a></span></div>
-</footer>
-<div class="rail" data-rail aria-hidden="true"></div>`;
+  <div class="wrap ft-end"><span>© 2026 MHY Teknoloji. ${ui.rights}</span><a href="${L.lang === 'tr' ? 'en/' : '../'}index.html" lang="${L.other}">${ui.langSwitch}</a></div>
+</footer>`;
 
-const layout = ({ file, title, desc, cur, body }) => writeFileSync(join(out, file), `<!doctype html>
-<html lang="tr">
+  const page = ({ file, title, desc, cur, body }) => writeFileSync(join(root, L.lang === 'tr' ? '' : 'en', file), `<!doctype html>
+<html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | MHY Teknoloji</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#080C14">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<meta name="theme-color" content="#03060C">
+<meta property="og:title" content="${title} | MHY Teknoloji">
+<meta property="og:description" content="${desc}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="${L.locale}">
+<meta property="og:image" content="${SITE}assets/photos/hero.jpg">
+<link rel="alternate" hreflang="tr" href="${SITE}${file}">
+<link rel="alternate" hreflang="en" href="${SITE}en/${file}">
+<link rel="icon" href="${b}assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="${b}assets/img/apple-touch-icon.png">
+<link rel="preload" href="${b}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${b}assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>${header(cur)}
+<body data-lang="${L.lang}">${header(cur, file)}
 <main id="icerik">${body}</main>${footer}
-<script src="assets/site.js" defer></script>
+<script src="${b}assets/site.js" defer></script>
 </body>
 </html>
 `);
 
-// ---------- Forms ----------
-const opts = (a, sel) => a.map((o) => `<option${o === sel ? ' selected' : ''}>${o}</option>`).join('');
-const chips = (name, a) => `<div class="chips">${a.map((c) => `<label><input type="checkbox" name="${name}" value="${c}"><span>${c}</span></label>`).join('')}</div>`;
-const slider = (n, label, min, max, step, val, unit) => `<div class="fld"><label for="${n}">${label}<output data-for="${n}">${val} ${unit}</output></label><input type="range" id="${n}" name="${n}" min="${min}" max="${max}" step="${step}" value="${val}" data-unit="${unit}"></div>`;
-const extras = {
-  hardware: `<fieldset class="fld full"><legend>Ürün grupları</legend>${chips('urun', ['Rack Sunucu', 'Tower Sunucu', 'GPU Sunucu', 'Depolama', 'Network', 'Bilgisayar ve Çevre Birimleri'])}</fieldset><div class="fld"><label for="adet">Tahmini adet</label><input id="adet" name="adet" type="number" min="1" inputmode="numeric" placeholder="Örn. 10"></div>`,
-  cloud: `<div class="cfg full">${slider('vcpu', 'vCPU', 2, 128, 2, 8, 'çekirdek')}${slider('ram', 'RAM', 4, 512, 4, 32, 'GB')}${slider('disk', 'SSD / NVMe', 100, 10000, 100, 500, 'GB')}${slider('yedek', 'Yedekleme', 0, 10000, 100, 500, 'GB')}</div><div class="fld"><label for="os">İşletim sistemi</label><select id="os" name="os">${opts(['Linux', 'Windows Server', 'Henüz karar vermedim'])}</select></div>`,
-  colocation: `<div class="fld full colo"><label for="u">Kabin alanı<output data-for="u">4 U</output></label><input type="range" id="u" name="u" min="1" max="42" value="4" data-unit="U" data-ubar><div class="ubar" data-ubar-view aria-hidden="true"></div></div><div class="fld"><label for="guc">Tahmini enerji</label><select id="guc" name="guc">${opts(['Bilmiyorum', '1 kW altı', '1–3 kW', '3–6 kW', '6 kW üzeri'])}</select></div>`,
-  software: `<div class="fld"><label for="tur">Proje türü</label><select id="tur" name="tur">${opts(['Kurumsal web uygulaması', 'Entegrasyon', 'Süreç otomasyonu', 'Bakım ve geliştirme', 'Diğer'])}</select></div>`,
-  infra: `<fieldset class="fld full"><legend>İlgilendiğiniz çözümler</legend>${chips('altyapi', infra.map((i) => i.nav))}</fieldset>`,
-};
-const form = (type, select, cta) => `
-<form class="form" data-form novalidate>
-  ${extras[type] || ''}
-  <div class="fld"><label for="ad">Ad Soyad <em>*</em></label><input id="ad" name="ad" required autocomplete="name"><small class="err"></small></div>
-  <div class="fld"><label for="firma">Firma Adı <em>*</em></label><input id="firma" name="firma" required autocomplete="organization"><small class="err"></small></div>
-  <div class="fld"><label for="eposta">E-posta <em>*</em></label><input id="eposta" name="eposta" type="email" required autocomplete="email"><small class="err"></small></div>
-  <div class="fld"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
-  <div class="fld full"><label for="hizmet">Hizmet Türü</label><select id="hizmet" name="hizmet">${opts(['IT Donanım', 'Cloud', 'Colocation', 'Yazılım', 'Server ve Altyapı', 'Diğer'], select)}</select></div>
-  <div class="fld full"><label for="mesaj">Mesajınız</label><textarea id="mesaj" name="mesaj" rows="4"></textarea></div>
-  <div class="fld full"><label class="check"><input type="checkbox" name="kvkk" required><span><a href="kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, talebimin değerlendirilmesi için iletişime geçilmesini kabul ediyorum. <em>*</em></span></label><small class="err"></small></div>
-  <div class="full form-end"><button class="btn" type="submit">${cta}${arrow}</button><p class="status" role="status" data-status></p></div>
-</form>`;
-
-// ---------- Shared blocks ----------
-const pageHero = (crumb, title, lead, dia) => `
+  const pageHero = (img, alt, crumb, h1, lead) => `
 <section class="phero">
+  ${pic(b, img, alt, { cls: 'bg', eager: true })}
+  <div class="shade" aria-hidden="true"></div>${orbit}
   <div class="wrap phero-in">
-    <div>
-      <p class="crumb"><a href="index.html">Ana Sayfa</a> / ${crumb}</p>
-      <h1 data-split>${title}</h1>
-      <p class="lead" data-rv>${lead}</p>
-    </div>
-    ${dia ? `<div class="phero-d" data-draw>${diagrams[dia]()}</div>` : ''}
-  </div>
-</section>`;
-const specs = (groups) => `<ol class="specs">${groups.map(([t, d], i) => `<li data-rv style="--d:${i}"><span>${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
-const quote = (type, select, closing, cta, n = 3) => `
-<section class="sec dark" id="teklif">
-  <div class="wrap split">
-    <div>${tag(n, 'Teklif')}<h2 data-rv>${cta}</h2><p class="lead" data-rv>${closing}</p></div>
-    <div data-rv>${form(type, select, 'Talebi Gönder')}</div>
+    <p class="crumb" data-rv><a href="index.html">${ui.home}</a><span aria-hidden="true">/</span>${crumb}</p>
+    <h1 data-split>${h1}</h1>
+    ${lead ? `<p class="lead" data-rv>${lead}</p>` : ''}
   </div>
 </section>`;
 
-// ---------- Home ----------
-const rackUnits = services.map((s, i) => `
-  <a class="unit${i === 0 ? ' on' : ''}" href="${s.slug}.html" data-unit data-desc="${s.short}">
-    <i class="led"></i><b>${s.code}</b><span>${s.nav}</span><span class="vent" aria-hidden="true">${'<u></u>'.repeat(14)}</span>${arrow}
-  </a>`).join('');
-const blank = '<div class="unit blank" aria-hidden="true"><span class="vent">' + '<u></u>'.repeat(26) + '</span></div>';
+  const card = (s, i, sizes) => `<li data-rv style="--d:${i % 3}"><a class="card" href="${s.slug}.html">${pic(b, s.img, s.alt, { cls: 'card-img', sizes })}<div class="card-body"><h3>${s.nav}</h3><p>${s.short}</p><span class="more">${ui.more}${arrow}</span></div></a></li>`;
 
-const home = `
+  const integrationDiagram = () => {
+    const n = L.integration.nodes;
+    const pts = n.map((_, i) => { const a = (-90 + i * 60) * Math.PI / 180; return [300 + Math.cos(a) * 210, 230 + Math.sin(a) * 170]; });
+    return `<div class="int-d" data-rv><svg viewBox="0 0 600 460" role="img" aria-label="${n.join(', ')}">
+      <ellipse class="ring" cx="300" cy="230" rx="210" ry="170"/>
+      <ellipse class="ring r2" cx="300" cy="230" rx="140" ry="112"/>
+      ${pts.map(([x, y], i) => `<path class="link" d="M300 230L${x.toFixed(1)} ${y.toFixed(1)}"/><path class="pulse" style="animation-delay:-${(i * 0.47).toFixed(2)}s" pathLength="1" d="M${x.toFixed(1)} ${y.toFixed(1)}L300 230"/>`).join('')}
+      ${pts.map(([x, y], i) => `<g class="node" style="--i:${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><text x="${x.toFixed(1)}" y="${(y + (y > 230 ? 34 : -22)).toFixed(1)}">${n[i]}</text></g>`).join('')}
+      <circle class="core-glow" cx="300" cy="230" r="70"/><circle class="core" cx="300" cy="230" r="54"/>
+    </svg><img class="core-logo" src="${b}assets/img/logo-mark.png" alt=""></div>`;
+  };
+
+  const steps = `<ol class="steps">${L.steps.map(([t, d], i) => `<li data-rv style="--d:${i}"><span class="num">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
+
+  const ctaBand = `
+<section class="cta">
+  ${pic(b, 'datahall', '', { cls: 'bg' })}<div class="shade" aria-hidden="true"></div>
+  <div class="wrap cta-in"><div><h2 data-rv>${ui.ctaTitle}</h2><p data-rv>${ui.ctaText}</p></div><a class="btn" data-rv href="iletisim.html#form">${ui.ctaBtn}${arrow}</a></div>
+</section>`;
+
+  const form = (selected) => {
+    const f = L.form;
+    return `
+<form class="form" data-form novalidate data-msg-required="${f.required}" data-msg-email="${f.invalidEmail}" data-msg-consent="${f.consentErr}" data-msg-ok="${f.ok}">
+  <div class="fld"><label for="ad">${f.name} <em>*</em></label><input id="ad" name="ad" required autocomplete="name"><small class="err"></small></div>
+  <div class="fld"><label for="firma">${f.company} <em>*</em></label><input id="firma" name="firma" required autocomplete="organization"><small class="err"></small></div>
+  <div class="fld"><label for="eposta">${f.email} <em>*</em></label><input id="eposta" name="eposta" type="email" required autocomplete="email"><small class="err"></small></div>
+  <div class="fld"><label for="tel">${f.phone}</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+  <div class="fld full"><label for="hizmet">${f.service}</label><select id="hizmet" name="hizmet">${L.services.map((s) => `<option${s.slug === selected ? ' selected' : ''}>${s.nav}</option>`).join('')}<option>${f.other}</option></select></div>
+  <div class="fld full"><label for="mesaj">${f.message}</label><textarea id="mesaj" name="mesaj" rows="5" placeholder="${f.messagePh}"></textarea></div>
+  <div class="fld full"><label class="consent"><input type="checkbox" name="kvkk" required><span>${f.consent('kvkk.html')} <em>*</em></span></label><small class="err"></small></div>
+  <div class="full form-end"><button class="btn" type="submit">${f.submit}${arrow}</button><p class="status" role="status" data-status></p></div>
+</form>`;
+  };
+
+  // ---------- Home ----------
+  const H = L.home;
+  page({
+    file: 'index.html', cur: 'index', title: H.title, desc: H.desc, body: `
 <section class="hero">
-  <div class="hero-grid" aria-hidden="true"></div>
+  ${pic(b, 'hero', '', { cls: 'bg zoom', eager: true })}
+  <div class="shade" aria-hidden="true"></div>${orbit}
   <div class="wrap hero-in">
-    <div class="hero-t">
-      <p class="utag" data-rv><b>MHY</b>Teknolojide güvenilir çözüm ortağınız</p>
-      <h1 data-split>İşletmenizin Teknoloji Altyapısı İçin Doğru Çözümler.</h1>
-      <p class="lead" data-rv>IT donanım tedariki, Cloud ve Colocation hizmetleriyle işletmelerin teknoloji altyapı ihtiyaçlarına yönelik çözümler sunuyoruz.</p>
-      <div class="acts" data-rv><a class="btn" href="hizmetlerimiz.html">Hizmetlerimizi Keşfedin${arrow}</a><a class="btn ghost" href="iletisim.html#form">Teklif Alın</a></div>
-    </div>
-    <div class="rack" data-rack data-rv>
-      <div class="rack-top"><span>MHY / ALTYAPI</span><span><i class="led"></i>AKTİF</span></div>
-      ${blank}${rackUnits}${blank}
-      <p class="rack-read" data-read>${services[0].short}</p>
-    </div>
+    <p class="kicker" data-rv>${H.eyebrow}</p>
+    <h1 data-split>${H.h1}</h1>
+    <p class="lead" data-rv>${H.lead}</p>
+    <div class="acts" data-rv><a class="btn" href="hizmetlerimiz.html">${H.btn1}${arrow}</a><a class="btn ghost" href="iletisim.html#form">${H.btn2}</a></div>
+    <ul class="pillars" data-rv>${H.pillars.map((p) => `<li>${p}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec mission">
+  <div class="wrap mission-in">
+    <h2 data-rv>${H.missionTitle}</h2>
+    <p class="lead" data-rv>${H.mission}</p>
   </div>
 </section>
 
 <section class="sec" id="hizmetler">
   <div class="wrap">
-    <div class="sec-h">${tag(1, 'Hizmetlerimiz')}<h2 data-rv>Her ihtiyaç için ayrı, net bir çözüm hattı.</h2></div>
-    <ul class="lines">
-      ${services.map((s, i) => `<li data-rv style="--d:${i}"><a href="${s.slug}.html"><span class="ln">${s.code}</span><h3>${s.nav}</h3><p>${s.short}</p><span class="more">Detaylı Bilgi${arrow}</span></a></li>`).join('')}
-    </ul>
+    <div class="sec-h split">${kicker(H.servicesKicker)}<h2 data-rv>${H.servicesTitle}</h2><p class="muted" data-rv>${H.servicesText}</p></div>
+    <ul class="cards">${L.services.map((s, i) => card(s, i, '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw')).join('')}</ul>
   </div>
 </section>
 
-<section class="sec soft">
-  <div class="wrap">
-    <div class="sec-h">${tag(2, 'Server ve Altyapı')}<h2 data-rv>Altyapınızın dört kritik katmanı.</h2></div>
-    <div class="tabs" data-tabs>
-      <div class="tablist" role="tablist" aria-label="Altyapı çözümleri">
-        ${infra.map((s, i) => `<button role="tab" id="t-${i}" aria-controls="p-${i}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''}>${s.nav}</button>`).join('')}
-      </div>
-      ${infra.map((s, i) => `<div class="tabp" role="tabpanel" id="p-${i}" aria-labelledby="t-${i}" ${i ? 'hidden' : ''}>
-        <div><h3>${s.title}</h3><p>${s.lead.split('. ')[0]}.</p><ul class="ticks">${s.groups.slice(0, 4).map(([t]) => `<li>${t}</li>`).join('')}</ul><a class="tlink" href="${s.slug}.html">Detaylı Bilgi${arrow}</a></div>
-        <div class="tabd in">${diagrams[s.diagram]()}</div>
-      </div>`).join('')}
-    </div>
-  </div>
-</section>
-
-<section class="sec dark gpu">
-  <div class="wrap split mid">
-    <div>${tag(3, 'Yüksek Performans')}<h2 data-rv>Yapay zekâ ve yoğun iş yükleri için GPU sunucu altyapısı.</h2><p class="lead" data-rv>Yapay zekâ şirketleri ve yüksek performanslı sunucu ihtiyacı olan işletmeler için doğru GPU, sunucu ve barındırma kurgusunu birlikte belirliyoruz.</p><a class="tlink" data-rv href="it-donanim-tedariki.html">GPU sunucu talebi oluşturun${arrow}</a></div>
-    <div class="gpu-d" data-draw>${diagrams.gpu()}</div>
+<section class="sec deep">
+  <div class="wrap int">
+    <div>${kicker(H.intKicker)}<h2 data-rv>${H.intTitle}</h2><p class="lead" data-rv>${L.integration.p1}</p><p class="muted" data-rv>${L.integration.p2}</p><a class="tlink" data-rv href="sistem-entegrasyonu.html">${ui.more}${arrow}</a></div>
+    ${integrationDiagram()}
   </div>
 </section>
 
 <section class="sec">
-  <div class="wrap split">
-    <div>${tag(4, 'Hakkımızda')}<h2 data-rv>Teknoloji İhtiyaçlarınızda Güvenilir Çözüm Ortağınız.</h2></div>
-    <div><p class="lead dk" data-rv>İşletmelerin değişen teknoloji ihtiyaçlarına yönelik IT donanım, Cloud ve veri merkezi çözümleri sunuyoruz. İhtiyaç analizinden ürün tedarikine kadar süreçleri yöneterek müşterilerimizin doğru teknoloji yatırımlarını gerçekleştirmelerine yardımcı oluyoruz.</p><a class="tlink" data-rv href="hakkimizda.html">Hakkımızda${arrow}</a></div>
+  <div class="wrap">
+    <div class="sec-h">${kicker(H.stepsKicker)}<h2 data-rv>${H.stepsTitle}</h2></div>
+    ${steps}
   </div>
-  <div class="wrap"><ol class="steps">${steps.map(([t, d], i) => `<li data-rv style="--d:${i}"><span>${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div>
 </section>
 
-<section class="brands soft">
-  <div class="wrap brands-h">${tag(5, 'Donanım Markaları')}<div><h2 data-rv>Global Teknoloji Üreticileriyle Donanım Tedariki</h2><p data-rv>Dünyanın önde gelen teknoloji üreticilerinin kurumsal ürün gruplarına yönelik tedarik çözümleri sunuyoruz.</p></div></div>
-  <div class="mq"><div class="mq-t">${[0, 1, 2, 3].map((k) => `<div ${k ? 'aria-hidden="true"' : ''}>${brandsHome.map((b) => `<span>${b}</span>`).join('')}</div>`).join('')}</div></div>
+<section class="sec about-band">
+  <div class="wrap about-in">
+    <div class="about-img" data-rv>${pic(b, 'about', L.lang === 'tr' ? 'Ofiste bilgisayar başında çalışan ekip' : 'Team working at computers in an office', { sizes: '(min-width: 64rem) 45vw, 100vw' })}</div>
+    <div>${kicker(ui.about)}<h2 data-rv>${L.about.h1}</h2><p class="lead" data-rv>${L.about.lead}</p><p class="muted" data-rv>${L.about.homeShort}</p><a class="tlink" data-rv href="hakkimizda.html">${ui.about}${arrow}</a></div>
+  </div>
 </section>
 
-<section class="cta">
-  <div class="wrap cta-in"><div><h2 data-rv>İşletmenizin Teknoloji İhtiyacını Birlikte Belirleyelim.</h2><p data-rv>IT donanım, Cloud veya Colocation ihtiyaçlarınız için bizimle iletişime geçin.</p></div><a class="btn light" href="iletisim.html#form">Teklif Talep Edin${arrow}</a></div>
-</section>`;
+<section class="brands">
+  <div class="wrap brands-in">
+    <div>${kicker(H.brandsKicker)}<h2 data-rv>${H.brandsTitle}</h2><p class="muted" data-rv>${H.brandsText}</p></div>
+    <ul class="blist" data-rv>${brands.map((x) => `<li>${x}</li>`).join('')}<li class="bmore">${H.brandsMore}</li></ul>
+  </div>
+</section>
+${ctaBand}` });
 
-layout({ file: 'index.html', cur: 'index', title: 'Kurumsal Teknoloji Çözümleri', desc: 'MHY Teknoloji; IT donanım tedariki, Cloud, Colocation ve yazılım projeleriyle işletmelerin teknoloji altyapısına çözüm sunar.', body: home });
+  // ---------- Services overview ----------
+  const SP = L.servicesPage;
+  page({
+    file: 'hizmetlerimiz.html', cur: 'services', title: SP.title, desc: SP.desc, body: pageHero('datahall', '', SP.title, SP.h1, SP.lead) + `
+<section class="sec"><div class="wrap">
+  ${L.services.map((s, i) => `<article class="row${i % 2 ? ' flip' : ''}" data-rv>
+    <a class="row-img" href="${s.slug}.html" tabindex="-1" aria-hidden="true">${pic(b, s.img, '', { sizes: '(min-width: 64rem) 50vw, 100vw' })}</a>
+    <div class="row-body"><span class="num">0${i + 1}</span><h2><a href="${s.slug}.html">${s.nav}</a></h2><p class="muted">${Array.isArray(s.intro) ? s.intro[0] : L.integration.p1}</p>
+      <ul class="taglist">${(s.subs || s.groups.map((g) => g.t)).map((x) => `<li>${x}</li>`).join('')}</ul>
+      <a class="tlink" href="${s.slug}.html">${ui.more}${arrow}</a></div>
+  </article>`).join('')}
+</div></section>${ctaBand}` });
 
-// ---------- Service pages ----------
-services.forEach((s) => layout({
-  file: `${s.slug}.html`, cur: 'hizmet', title: s.nav, desc: s.short,
-  body: pageHero(`<a href="hizmetlerimiz.html">Hizmetlerimiz</a> / ${s.nav}`, s.title, s.lead, s.diagram) + `
-  <section class="sec"><div class="wrap">
-    <div class="sec-h">${tag(1, s.groupTitle)}<h2 data-rv>${s.nav} kapsamı</h2></div>${specs(s.groups)}
-    ${s.extra ? `<div class="res"><h3 data-rv>${s.extraTitle}</h3><ul>${s.extra.map((e) => `<li>${e}</li>`).join('')}</ul></div>` : ''}
-  </div></section>` + quote(s.form, s.select, s.closing, s.cta, 2),
-}));
+  // ---------- Service pages ----------
+  L.services.forEach((s) => {
+    const intro = s.intro === 'integration' ? [L.integration.p1, L.integration.p2] : s.intro;
+    const groups = s.groups ? `
+<section class="sec"><div class="wrap">
+  <div class="sec-h">${kicker(ui.scopeTitle)}<h2 data-rv>${s.nav}</h2></div>
+  <div class="groups">${s.groups.map((g, i) => `<article class="group" id="${g.id}" data-rv style="--d:${i}">${pic(b, g.img, g.alt, { cls: 'group-img', sizes: '(min-width: 64rem) 33vw, 100vw' })}<div class="group-body"><h3>${g.t}</h3><p class="muted">${g.d}</p><ul class="ticks">${g.items.map((x) => `<li>${check}${x}</li>`).join('')}</ul></div></article>`).join('')}</div>
+</div></section>` : `
+<section class="sec"><div class="wrap scope">
+  <div>${kicker(ui.scopeTitle)}<h2 data-rv>${s.nav}</h2></div>
+  <ul class="scope-list">${s.subs.map((x, i) => `<li data-rv style="--d:${i % 4}"><span class="num">${String(i + 1).padStart(2, '0')}</span>${x}</li>`).join('')}</ul>
+</div></section>`;
+    const feature = s.feature ? `
+<section class="feature">${pic(b, s.feature.img, s.feature.alt, { cls: 'bg' })}<div class="shade side" aria-hidden="true"></div>
+  <div class="wrap feature-in"><h2 data-rv>${s.feature.title}</h2><p class="lead" data-rv>${s.feature.text}</p></div>
+</section>` : '';
+    const intDiagram = s.slug === 'sistem-entegrasyonu' ? `<section class="sec deep"><div class="wrap int"><div>${kicker(L.home.intKicker)}<h2 data-rv>${L.home.intTitle}</h2>${steps.replace('class="steps"', 'class="steps compact"')}</div>${integrationDiagram()}</div></section>` : '';
+    page({
+      file: `${s.slug}.html`, cur: 'services', title: s.nav, desc: s.short, body: pageHero(s.img, s.alt, `<a href="hizmetlerimiz.html">${ui.services}</a><span aria-hidden="true">/</span>${s.nav}`, s.h1, '') + `
+<section class="sec">
+  <div class="wrap intro">
+    <div><p class="lead strong" data-rv>${intro[0]}</p><p class="muted" data-rv>${intro[1]}</p></div>
+    <div class="needs" data-rv><h2>${ui.needTitle}</h2><ul>${s.needs.map((x) => `<li>${check}<span>${x}</span></li>`).join('')}</ul></div>
+  </div>
+</section>${groups}${feature}${intDiagram}
+<section class="sec related"><div class="wrap">
+  <div class="sec-h split">${kicker(ui.relatedTitle)}<h2 data-rv>${ui.relatedTitle}</h2><p class="muted" data-rv>${ui.relatedText}</p></div>
+  <ul class="cards">${s.related.map((r, i) => card(svc[r], i, '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw')).join('')}</ul>
+</div></section>
+<section class="sec quote" id="teklif"><div class="wrap split2">
+  <div>${kicker(ui.quote)}<h2 data-rv>${ui.ctaTitle}</h2><p class="muted" data-rv>${ui.ctaText}</p></div>
+  <div data-rv>${form(s.slug)}</div>
+</div></section>` });
+  });
 
-infra.forEach((s) => layout({
-  file: `${s.slug}.html`, cur: 'hizmet', title: s.nav, desc: s.lead.split('. ')[0],
-  body: pageHero(`<a href="hizmetlerimiz.html">Hizmetlerimiz</a> / ${s.nav}`, s.title, s.lead, s.diagram) + `
-  <section class="sec"><div class="wrap">
-    <div class="sec-h">${tag(1, 'Hizmet kapsamı')}<h2 data-rv>${s.nav} kapsamı</h2></div>${specs(s.groups)}
-    ${s.note ? `<blockquote class="note" data-rv>${s.note}</blockquote>` : ''}
-    ${s.brands ? `<div class="res"><h3 data-rv>Ürün ve teknoloji markaları</h3><ul>${s.brands.map((e) => `<li>${e}</li>`).join('')}</ul></div>` : ''}
-    <nav class="sib" aria-label="Diğer altyapı çözümleri">${infra.filter((x) => x !== s).map((x) => `<a href="${x.slug}.html">${x.nav}${arrow}</a>`).join('')}</nav>
-  </div></section>` + quote('infra', 'Server ve Altyapı', 'Altyapı ihtiyacınızı birlikte değerlendirelim, işletmenize uygun çözüm kurgusunu hazırlayalım.', 'Altyapı Teklifi Al', 2),
-}));
+  // ---------- About ----------
+  const A = L.about;
+  page({
+    file: 'hakkimizda.html', cur: 'about', title: A.title, desc: A.desc, body: pageHero('about', '', A.title, A.h1, A.lead) + `
+<section class="sec"><div class="wrap intro">
+  <div>${A.body.map((p, i) => `<p class="${i ? 'muted' : 'lead strong'}" data-rv>${p}</p>`).join('')}</div>
+  <blockquote class="goal" data-rv><p class="kicker">${A.goalKicker}</p><p>${A.goal}</p></blockquote>
+</div></section>
+<section class="sec deep"><div class="wrap">
+  <div class="sec-h">${kicker(L.home.stepsKicker)}<h2 data-rv>${L.home.stepsTitle}</h2></div>${steps}
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-h">${kicker(A.areasKicker)}<h2 data-rv>${L.home.servicesTitle}</h2></div>
+  <ul class="cards">${L.services.map((s, i) => card(s, i, '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw')).join('')}</ul>
+</div></section>${ctaBand}` });
 
-layout({
-  file: 'hizmetlerimiz.html', cur: 'hizmet', title: 'Hizmetlerimiz', desc: 'IT donanım, Cloud, Colocation, yazılım ve server altyapı çözümleri.',
-  body: pageHero('Hizmetlerimiz', 'Hizmetlerimiz', 'Donanımdan buluta, veri merkezinden yazılıma kadar işletmenizin teknoloji altyapısını oluşturan çözümler.', 'layers') + `
-  <section class="sec"><div class="wrap"><div class="sec-h">${tag(1, 'Ana hizmetler')}<h2 data-rv>Çözüm hatları</h2></div>
-    <ul class="lines">${services.map((s, i) => `<li data-rv style="--d:${i}"><a href="${s.slug}.html"><span class="ln">${s.code}</span><h3>${s.nav}</h3><p>${s.short}</p><span class="more">Detaylı Bilgi${arrow}</span></a></li>`).join('')}</ul>
-  </div></section>
-  <section class="sec soft"><div class="wrap"><div class="sec-h">${tag(2, 'Server ve Altyapı Çözümleri')}<h2 data-rv>Altyapı katmanları</h2></div>
-    <div class="igrid">${infra.map((s) => `<a href="${s.slug}.html" data-rv><div class="in">${diagrams[s.diagram]()}</div><h3>${s.nav}</h3><span class="more">Detaylı Bilgi${arrow}</span></a>`).join('')}</div>
-  </div></section>`,
-});
+  // ---------- Contact ----------
+  const C = L.contactPage;
+  page({
+    file: 'iletisim.html', cur: 'contact', title: C.title, desc: C.desc, body: pageHero('network', '', C.title, C.h1, C.lead) + `
+<section class="sec quote" id="form"><div class="wrap split2">
+  <div class="cinfo"><h2>${C.infoTitle}</h2><dl><dt>${ui.phone}</dt><dd>${ph(c.phone)}</dd><dt>${ui.email}</dt><dd>${ph(c.email)}</dd><dt>${ui.address}</dt><dd>${ph(c.address)}</dd><dt>${ui.hours}</dt><dd>${ph(c.hours)}</dd></dl></div>
+  <div><h2 class="form-title">${L.form.title}</h2>${form('')}</div>
+</div></section>` });
 
-layout({
-  file: 'hakkimizda.html', cur: 'hakkimizda', title: 'Hakkımızda', desc: 'MHY Teknoloji, kurumsal işletmelerin teknoloji altyapısı ihtiyaçlarına çözüm sunan bir teknoloji şirketidir.',
-  body: pageHero('Hakkımızda', 'Teknoloji Altyapısında Güvenilir İş Ortağınız.', 'MHY Teknoloji, kurumsal işletmelerin teknoloji altyapısı ihtiyaçlarına yönelik IT donanım tedariki, Cloud ve Colocation çözümleri sunan bir teknoloji şirketidir.', 'colocation') + `
-  <section class="sec"><div class="wrap split"><div>${tag(1, 'Amacımız')}<h2 data-rv>Doğru ihtiyaç, doğru teknoloji, uzun vadeli ortaklık.</h2></div><p class="lead dk" data-rv>Amacımız, müşterilerimizin ihtiyaçlarını doğru analiz ederek uygun teknoloji ürünlerini ve altyapı hizmetlerini bir araya getirmek, tedarik süreçlerini yönetmek ve uzun vadeli iş ortaklıkları geliştirmektir.</p></div>
-  <div class="wrap"><ol class="steps">${steps.map(([t, d], i) => `<li data-rv style="--d:${i}"><span>${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
-  <section class="cta"><div class="wrap cta-in"><div><h2 data-rv>İşletmenizin Teknoloji İhtiyacını Birlikte Belirleyelim.</h2></div><a class="btn light" href="iletisim.html#form">Teklif Talep Edin${arrow}</a></div></section>`,
-});
+  // ---------- Legal ----------
+  [['kvkk.html', ui.kvkk], ['gizlilik.html', ui.privacy]].forEach(([file, title]) => page({
+    file, title, cur: '', desc: `MHY Teknoloji ${title}`, body: pageHero('storage', '', title, title, L.legal.lead) + `
+<section class="sec"><div class="wrap prose"><h2>${L.legal.heads}</h2><ul>${L.legal.items.map((x) => `<li>${check}${x}</li>`).join('')}</ul></div></section>` }));
+}
 
-layout({
-  file: 'is-ortaklarimiz.html', cur: 'ortak', title: 'İş Ortaklarımız', desc: 'MHY Teknoloji teknoloji üreticileri ve altyapı sağlayıcılarıyla çalışır.',
-  body: pageHero('İş Ortaklarımız', 'İş Ortaklarımız', 'Dünyanın önde gelen teknoloji üreticilerinin kurumsal ürün gruplarına yönelik tedarik çözümleri sunuyoruz.', null) + `
-  <section class="sec"><div class="wrap"><div class="sec-h">${tag(1, 'Teknoloji markaları')}<h2 data-rv>Çalıştığımız ürün grupları</h2></div>
-    <ul class="bgrid">${brandsAll.map((b, i) => `<li data-rv style="--d:${i % 4}">${b}</li>`).join('')}</ul></div></section>
-  <section class="cta"><div class="wrap cta-in"><div><h2 data-rv>İş ortaklığı için bizimle iletişime geçin.</h2></div><a class="btn light" href="iletisim.html#form">İletişime Geç${arrow}</a></div></section>`,
-});
-
-layout({
-  file: 'iletisim.html', cur: 'iletisim', title: 'İletişim', desc: 'MHY Teknoloji ile iletişime geçin, işletmenize özel teklif alın.',
-  body: pageHero('İletişim', 'Bizimle İletişime Geçin', 'IT donanım, Cloud ve Colocation hizmetlerimiz hakkında bilgi almak veya işletmenize özel teklif talebinde bulunmak için bizimle iletişime geçebilirsiniz.', null) + `
-  <section class="sec" id="form"><div class="wrap split">
-    <div class="cinfo"><h2>İletişim bilgileri</h2><dl><dt>Telefon</dt><dd>${ph(contact.phone)}</dd><dt>E-posta</dt><dd>${ph(contact.email)}</dd><dt>Adres</dt><dd>${ph(contact.address)}</dd><dt>Çalışma saatleri</dt><dd>${ph(contact.hours)}</dd></dl></div>
-    <div class="on-light">${form('none', 'IT Donanım', 'Mesajı Gönder')}</div>
-  </div></section>`,
-});
-
-const legal = (file, title) => layout({
-  file, title, cur: '', desc: `MHY Teknoloji ${title}.`,
-  body: pageHero(title, title, 'Bu sayfanın nihai metni, şirket bilgileri tamamlandıktan sonra hukuk danışmanı onayıyla yayımlanacaktır.', null) + `
-  <section class="sec"><div class="wrap prose"><h2>Metinde yer alacak başlıklar</h2><ul><li>Veri sorumlusunun kimliği</li><li>İşlenen kişisel veriler ve işleme amaçları</li><li>Verilerin aktarıldığı taraflar</li><li>Toplama yöntemi ve hukuki sebep</li><li>İlgili kişinin hakları ve başvuru yöntemi</li></ul></div></section>`,
-});
-legal('kvkk.html', 'KVKK Aydınlatma Metni');
-legal('gizlilik.html', 'Gizlilik Politikası');
-
-console.log('Build tamam.');
+Object.values(langs).forEach(render);
+console.log('Build tamam: TR + EN');
