@@ -92,7 +92,7 @@
     targets.forEach((el) => io.observe(el));
   } else targets.forEach((el) => el.classList.add('in'));
 
-  // Form validation. This preview has no backend, so nothing is sent.
+  // Form validation, then delivery through FormSubmit when data-endpoint is set.
   $$('[data-form]').forEach((form) => {
     const msg = form.dataset;
     const required = $$('[required]', form);
@@ -116,12 +116,25 @@
       f.addEventListener('input', () => { if (f.closest('.is-bad')) mark(f); });
       f.addEventListener('change', () => { if (f.type === 'checkbox') mark(f); });
     });
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = $('[data-status]', form);
       const bad = required.filter((f) => !mark(f));
       if (bad.length) { status.textContent = ''; bad[0].focus(); return; }
-      status.textContent = msg.msgOk;
+      if (!msg.endpoint) { status.textContent = msg.msgOk; return; }
+      const btn = $('button[type=submit]', form);
+      btn.disabled = true;
+      status.textContent = msg.msgSending;
+      try {
+        const res = await fetch(msg.endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.textContent = msg.msgSent;
+      } catch {
+        status.textContent = msg.msgFail;
+      } finally {
+        btn.disabled = false;
+      }
     });
   });
 })();
