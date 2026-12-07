@@ -1,5 +1,6 @@
 // Generates the static site: Turkish pages in /site, English pages in /site/en. Run: node src/build.mjs
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { langs, contact, brands } from './content.mjs';
@@ -282,4 +283,19 @@ ${ctaBand}` });
 }
 
 Object.values(langs).forEach(render);
+
+// Cache busting: GitHub Pages caches files for 10 minutes, so every asset URL
+// carries a content hash. Changed files get a new URL and are fetched fresh.
+const hashes = new Map();
+const hashOf = (rel) => {
+  if (!hashes.has(rel)) hashes.set(rel, createHash('md5').update(readFileSync(join(root, rel))).digest('hex').slice(0, 8));
+  return hashes.get(rel);
+};
+for (const dir of ['', 'en']) {
+  for (const f of readdirSync(join(root, dir)).filter((x) => x.endsWith('.html'))) {
+    const file = join(root, dir, f);
+    const html = readFileSync(file, 'utf8').replace(/((?:\.\.\/)?)(assets\/[\w./-]+\.(?:css|js|jpg|webp|png))(?=[\s"])/g, (m, up, rel) => `${up}${rel}?v=${hashOf(rel)}`);
+    writeFileSync(file, html);
+  }
+}
 console.log('Build tamam: TR + EN');
