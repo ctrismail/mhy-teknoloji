@@ -173,7 +173,19 @@ input:not([type=checkbox]):hover,select:hover,textarea:hover{border-color:var(--
 .w>span{display:inline-block;transform:translateY(110%);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--w)*55ms + 120ms);background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes rise{to{transform:none}}
 
-@media(max-width:23.9rem){.brand span{font-size:.8125rem;letter-spacing:.06em}.brand img{height:2.25rem}.brand b{display:none}}
+@media(max-width:39.9rem){
+  .hd-in{height:4.25rem}.brand img{height:2.5rem}.brand span{display:none}
+  .dd-panel{top:4.25rem}
+  .kicker{font-size:.6875rem;letter-spacing:.1em;gap:.6rem}.kicker::before{width:1.25rem}
+  .hero{align-items:flex-end;padding:6.5rem 0 3rem}
+  .hero .shade,.phero .shade{background:linear-gradient(180deg,rgba(3,6,12,.55) 0%,rgba(3,6,12,.72) 40%,rgba(3,6,12,.94) 75%,var(--bg) 100%)}
+  .hero .bg img{object-position:50% 40%}
+  .acts{flex-direction:column;align-items:stretch}.acts .btn{width:100%}
+  .orbit{opacity:.45;bottom:2%}
+  .pillars{gap:.5rem 1rem;margin-top:2rem}
+  .phero{min-height:min(70svh,34rem);padding-top:7rem}
+  .cta-in .btn,.form-end .btn{width:100%}
+}
 @media(min-width:40rem){
   .form{grid-template-columns:repeat(2,minmax(0,1fr))}.full{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.blist{grid-template-columns:repeat(4,1fr)}.ft-end{flex-direction:row;justify-content:space-between}.cta-in{flex-direction:row;justify-content:space-between;align-items:center}.cta-in .btn{flex:none}
 }
