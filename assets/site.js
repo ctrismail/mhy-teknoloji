@@ -39,9 +39,30 @@
   desktop.addEventListener('change', () => setMenu(false));
   $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-  const onScroll = () => hd.classList.toggle('solid', scrollY > 30);
-  addEventListener('scroll', onScroll, { passive: true });
+  // Header state and top scroll progress bar
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+  let queued = false;
+  const onScroll = () => {
+    queued = false;
+    hd.classList.toggle('solid', scrollY > 30);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
   onScroll();
+
+  // Card spotlight follows the pointer
+  if (matchMedia('(hover: hover)').matches) {
+    $$('.card').forEach((card) => card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+  }
 
   // Reveal on scroll
   const targets = $$('[data-rv]');

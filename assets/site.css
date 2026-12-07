@@ -35,13 +35,21 @@ h3{font-family:var(--display);font-stretch:110%;font-weight:600;font-size:1.25re
 .kicker::before{content:"";width:2rem;height:2px;background:linear-gradient(90deg,var(--blue-2),transparent)}
 .num{font:600 .8125rem var(--display);font-stretch:120%;color:var(--blue-2);letter-spacing:.06em}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:3.25rem;padding:.75rem 1.6rem;border-radius:var(--r);background:var(--blue);color:#fff;border:1px solid var(--blue);font-weight:600;cursor:pointer;box-shadow:0 0 0 rgba(74,174,255,0);transition:background .25s,box-shadow .3s,border-color .25s,color .25s}
+.btn{position:relative;overflow:hidden;line-height:1.2;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:3.25rem;padding:.75rem 1.6rem;border-radius:var(--r);background:var(--blue);color:#fff;border:1px solid var(--blue);font-weight:600;cursor:pointer;box-shadow:0 0 0 rgba(74,174,255,0);transition:background .25s,box-shadow .3s,border-color .25s,color .25s}
 .btn:hover{background:var(--blue-h);border-color:var(--blue-h);box-shadow:0 8px 32px -8px rgba(74,174,255,.55)}
 .btn.ghost{background:rgba(3,6,12,.35);border-color:rgba(255,255,255,.4);backdrop-filter:blur(6px)}.btn.ghost:hover{background:#fff;color:#03060C;border-color:#fff;box-shadow:none}
 .btn-sm{min-height:2.625rem;padding:.4rem 1.125rem;font-size:.9375rem}
 .arr{width:1.2rem;height:1.2rem;flex:none;transition:transform .3s var(--ease)}.btn:hover .arr,.tlink:hover .arr,a:hover .more .arr{transform:translateX(.25rem)}
 .tlink{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.75rem;font-weight:600;color:var(--blue-2);border-bottom:1px solid rgba(74,174,255,.45);padding-bottom:.2rem;transition:border-color .2s}.tlink:hover{border-color:var(--blue-2)}
 .chk{width:1.125rem;height:1.125rem;flex:none;color:var(--blue-2);margin-top:.3rem}
+
+/* Button light sweep, scroll progress, card spotlight */
+.btn:not(.ghost)::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:not(.ghost):hover::after{transform:translateX(120%)}
+.progress{position:fixed;left:0;top:0;z-index:60;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--blue-2),#9FD6FF);transform:scaleX(var(--p,0));transform-origin:left;box-shadow:0 0 10px var(--blue-2);pointer-events:none}
+.card,.group,.needs,.form{position:relative}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(74,174,255,.16),transparent 60%)}
+.card:hover::before{opacity:1}
 
 /* Header */
 .hd{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
@@ -59,7 +67,7 @@ h3{font-family:var(--display);font-stretch:110%;font-weight:600;font-size:1.25re
 .dd-panel{display:none;padding:.5rem 0 1rem;border-bottom:1px solid var(--line)}.dd.open .dd-panel{display:block}
 .dd-in{padding:0}.dd-in ul{display:grid;gap:.25rem}.dd-in li a{display:block;padding:.55rem 0}.dd-in span{display:block;font-weight:600}.dd-in small{display:none}
 .dd-all{display:inline-flex!important;align-items:center;gap:.6rem;margin-top:.75rem;color:var(--blue-2);font-weight:600}
-.lang{display:inline-flex;align-self:flex-start;margin-top:1.5rem;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;font:600 .8125rem var(--display);letter-spacing:.08em}.lang span{padding:.45rem .7rem;color:var(--muted)}.lang .on{background:rgba(74,174,255,.16);color:#fff}.lang:hover span:not(.on){color:#fff}
+.lang{display:inline-flex;align-items:stretch;align-self:flex-start;height:2.5rem;margin-top:1.5rem;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;font:600 .8125rem/1 var(--display);letter-spacing:.08em}.lang span{display:flex;align-items:center;padding:0 .75rem;color:var(--muted);transition:color .2s}.lang .on{background:rgba(74,174,255,.16);color:#fff}.lang:hover span:not(.on){color:#fff}
 .nav .btn{margin-top:1rem;align-self:flex-start}
 
 /* Photo hero */
@@ -200,10 +208,11 @@ input:not([type=checkbox]):hover,select:hover,textarea:hover{border-color:var(--
   .ft-grid{grid-template-columns:1.6fr 1.3fr 1fr 1fr}.ft-brand{grid-column:auto}
   .burger{display:none}
   .nav{position:static;height:auto;flex-direction:row;align-items:center;gap:clamp(1rem,1.8vw,1.75rem);padding:0;background:none;overflow:visible;visibility:visible;opacity:1}
-  .nav>a:not(.btn):not(.lang),.dd>button{width:auto;padding:.5rem 0;border:0;font:500 .9375rem var(--body);gap:.4rem;position:relative}
-  .nav>a:not(.btn):not(.lang)::after,.dd>button::after{content:"";position:absolute;left:0;right:0;bottom:.1rem;height:2px;background:var(--blue-2);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .nav>a:not(.btn):not(.lang),.dd>button{width:auto;height:2.625rem;padding:0;border:0;font:500 .9375rem/1 var(--body);gap:.4rem;position:relative;display:inline-flex;align-items:center}
+  .nav>a:not(.btn):not(.lang)::after,.dd>button::after{content:"";position:absolute;left:0;right:0;bottom:.2rem;height:2px;background:var(--blue-2);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
   .nav>a:hover::after,.nav>a[aria-current]::after,.dd>button:hover::after,.dd>button[data-current]::after,.dd.open>button::after{transform:scaleX(1)}
-  .lang,.nav .btn{margin:0}
+  .lang,.nav .btn{margin:0}.lang{height:2.625rem;align-self:center}.nav .btn{align-self:center}
+  .hd.solid .hd-in{height:4.25rem}.hd.solid .dd-panel{top:4.25rem}
   .dd-panel{display:block;position:fixed;left:0;right:0;top:5rem;padding:2rem 0 2.25rem;background:rgba(3,6,12,.97);backdrop-filter:blur(12px);border-block:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-.5rem);transition:.25s var(--ease)}
   .dd.open .dd-panel{visibility:visible;opacity:1;transform:none}
   .dd-in{padding-inline:var(--gut)}.dd-in ul{grid-template-columns:repeat(3,1fr);gap:.5rem}
