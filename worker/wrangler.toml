@@ -1,0 +1,13 @@
+# Cloudflare Worker that receives the website's contact/quote form and emails it through Resend.
+# Deploy: npx wrangler deploy   |   Secret: npx wrangler secret put RESEND_API_KEY
+name = "mhy-form"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Where form submissions are delivered.
+TO_EMAIL = "info@mhyteknoloji.com"
+# Sender; its domain must be verified in Resend.
+FROM_EMAIL = "MHY Teknoloji Web Sitesi <form@mhyteknoloji.com>"
+# Sites allowed to post to this worker (comma separated).
+ALLOWED_ORIGINS = "https://www.mhyteknoloji.com,https://mhyteknoloji.com,http://localhost:4173"

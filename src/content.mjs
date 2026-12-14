@@ -4,9 +4,8 @@ export const contact = {
   en: { phone: "[Phone number]", email: "[Email address]", address: "[Company address]", hours: "[Working hours]" },
 };
 
-// Form submissions go to this address via FormSubmit (formsubmit.co). Empty = form only validates.
-// The first real submission sends an activation email to this address; click it once to start delivery.
-export const formEmail = "";
+// URL of the Cloudflare Worker in /worker that emails form posts via Resend. Empty = form only validates.
+export const formEndpoint = "";
 
 export const brands = ["Dell", "HPE", "Lenovo"];
 
