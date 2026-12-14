@@ -92,7 +92,7 @@
     targets.forEach((el) => io.observe(el));
   } else targets.forEach((el) => el.classList.add('in'));
 
-  // Form validation, then delivery through FormSubmit when data-endpoint is set.
+  // Form validation, then delivery to the form worker (Resend) when data-endpoint is set.
   $$('[data-form]').forEach((form) => {
     const msg = form.dataset;
     const required = $$('[required]', form);
