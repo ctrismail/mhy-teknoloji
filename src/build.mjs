@@ -25,7 +25,7 @@ const kicker = (t) => `<p class="kicker" data-rv>${t}</p>`;
 function render(L) {
   const b = L.lang === 'tr' ? '' : '../';
   const svc = Object.fromEntries(L.services.map((s) => [s.slug, s]));
-  const ph = (v) => `<span class="ph">${v}</span>`;
+  const ph = (v) => v.startsWith('[') ? `<span class="ph">${v}</span>` : /^[^\s@]+@[^\s@]+$/.test(v) ? `<a href="mailto:${v}">${v}</a>` : v;
   const c = contact[L.lang];
   const { ui } = L;
 
@@ -133,7 +133,7 @@ function render(L) {
     const f = L.form;
     return `
 <form class="form" data-form novalidate data-msg-required="${f.required}" data-msg-email="${f.invalidEmail}" data-msg-consent="${f.consentErr}" data-msg-ok="${f.ok}" data-msg-sending="${f.sending}" data-msg-sent="${f.sent}" data-msg-fail="${f.fail}"${formEndpoint ? ` data-endpoint="${formEndpoint}"` : ''}>
-  <input type="hidden" name="_subject" value="${f.subject}"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="_subject" value="${f.subject}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="fld"><label for="ad">${f.name} <em>*</em></label><input id="ad" name="ad" required autocomplete="name"><small class="err"></small></div>
   <div class="fld"><label for="firma">${f.company} <em>*</em></label><input id="firma" name="firma" required autocomplete="organization"><small class="err"></small></div>
   <div class="fld"><label for="eposta">${f.email} <em>*</em></label><input id="eposta" name="eposta" type="email" required autocomplete="email"><small class="err"></small></div>

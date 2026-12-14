@@ -1,11 +1,12 @@
 // All site copy, in Turkish (root) and English (/en/). Replace contact values before going live.
 export const contact = {
-  tr: { phone: "[Telefon numarası]", email: "[E-posta adresi]", address: "[Şirket adresi]", hours: "[Çalışma saatleri]" },
-  en: { phone: "[Phone number]", email: "[Email address]", address: "[Company address]", hours: "[Working hours]" },
+  tr: { phone: "[Telefon numarası]", email: "muhammedyasar@mhyteknoloji.com", address: "[Şirket adresi]", hours: "[Çalışma saatleri]" },
+  en: { phone: "[Phone number]", email: "muhammedyasar@mhyteknoloji.com", address: "[Company address]", hours: "[Working hours]" },
 };
 
-// URL of the Cloudflare Worker in /worker that emails form posts via Resend. Empty = form only validates.
-export const formEndpoint = "";
+// Form posts are emailed to this endpoint. FormSubmit forwards them to the corporate mailbox;
+// the first submission sends an activation link to that mailbox. /worker holds a Resend alternative.
+export const formEndpoint = "https://formsubmit.co/ajax/muhammedyasar@mhyteknoloji.com";
 
 export const brands = ["Dell", "HPE", "Lenovo"];
 
