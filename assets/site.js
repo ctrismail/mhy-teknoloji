@@ -127,7 +127,8 @@
       status.textContent = msg.msgSending;
       try {
         const res = await fetch(msg.endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-        if (!res.ok) throw new Error(res.status);
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || out.success === false || out.success === 'false' || out.ok === false) throw new Error(out.message || res.status);
         form.reset();
         status.textContent = msg.msgSent;
       } catch {
