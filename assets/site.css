@@ -253,3 +253,4 @@ input:not([type=checkbox]):hover,select:hover,textarea:hover{border-color:var(--
 .intro-pending::before{content:"";position:fixed;inset:0;z-index:199;background:#04080F}
 .card-img picture,.about-img picture,.group-img picture,.row-img picture,.bg picture{width:100%;height:100%}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.legal h2{font-size:1.25rem;margin:2.25rem 0 .75rem}.legal h2:first-of-type{margin-top:0}.legal p{margin:0 0 .875rem;overflow-wrap:anywhere;line-height:1.7;color:var(--ink-muted)}.legal ul{margin:0 0 1rem;padding:0;list-style:none}.legal li{padding:.5rem 0}.legal .updated{font-size:.875rem;opacity:.7;margin-bottom:2rem}
