@@ -278,9 +278,10 @@ ${ctaBand}` });
 </div></section>` });
 
   // ---------- Legal ----------
-  [['kvkk.html', ui.kvkk], ['gizlilik.html', ui.privacy]].forEach(([file, title]) => page({
-    file, title, cur: '', desc: `MHY Teknoloji ${title}`, body: pageHero('legal', '', title, title, L.legal.lead) + `
-<section class="sec light"><div class="wrap prose"><h2>${L.legal.heads}</h2><ul>${L.legal.items.map((x) => `<li>${check}${x}</li>`).join('')}</ul></div></section>` }));
+  const fill = (t) => t.replace(/\{(email|phone|address)\}/g, (_, k) => ph(c[k]));
+  [['kvkk.html', ui.kvkk, L.legal.kvkk], ['gizlilik.html', ui.privacy, L.legal.privacy]].forEach(([file, title, doc]) => page({
+    file, title, cur: '', desc: `MHY Teknoloji ${title}`, body: pageHero('legal', '', title, title, doc.lead) + `
+<section class="sec light"><div class="wrap prose legal"><p class="updated">${L.legal.updated}</p>${doc.sections.map((x) => `<h2>${x.h}</h2>${(x.p || []).map((p) => `<p>${fill(p)}</p>`).join('')}${x.list ? `<ul>${x.list.map((li) => `<li>${check}${li}</li>`).join('')}</ul>` : ''}`).join('')}</div></section>` }));
 }
 
 Object.values(langs).forEach(render);

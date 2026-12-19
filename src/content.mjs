@@ -82,9 +82,33 @@ const tr = {
     infoTitle: "İletişim bilgileri",
   },
   legal: {
-    lead: "Bu sayfanın nihai metni, şirket bilgileri tamamlandıktan sonra hukuk danışmanı onayıyla yayımlanacaktır.",
-    heads: "Metinde yer alacak başlıklar",
-    items: ["Veri sorumlusunun kimliği", "İşlenen kişisel veriler ve işleme amaçları", "Verilerin aktarıldığı taraflar", "Toplama yöntemi ve hukuki sebep", "İlgili kişinin hakları ve başvuru yöntemi"],
+    updated: "Son güncelleme: Aralık 2026",
+    kvkk: {
+      lead: "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, kişisel verilerinizin nasıl işlendiğine ilişkin bilgilendirme.",
+      sections: [
+        { h: "1. Veri sorumlusu", p: ["Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi uyarınca veri sorumlusu sıfatıyla MHY Teknoloji (\"Şirket\") tarafından hazırlanmıştır.", "Adres: {address} · E-posta: {email} · Telefon: {phone}"] },
+        { h: "2. İşlenen kişisel veriler", p: ["Web sitemiz, e-posta ve telefon kanalları üzerinden bizimle iletişime geçmeniz hâlinde aşağıdaki veriler işlenebilir:"], list: ["Kimlik bilgileri: ad, soyad", "İletişim bilgileri: e-posta adresi, telefon numarası, firma adı", "Talep bilgileri: ilgilendiğiniz hizmet ve ilettiğiniz mesaj içeriği", "İşlem güvenliği bilgileri: IP adresi, tarayıcı ve erişim kayıtları"] },
+        { h: "3. İşleme amaçları", list: ["Teklif ve bilgi taleplerinizi almak, değerlendirmek ve size dönüş yapmak", "Hizmet ve ürün tedarik süreçlerini planlamak ve yürütmek", "Sözleşme öncesi ve sözleşme süreçlerini yönetmek", "İletişim faaliyetlerini yürütmek", "Bilgi güvenliğini sağlamak ve kötüye kullanımı önlemek", "Yasal yükümlülükleri yerine getirmek ve yetkili kurumların taleplerini karşılamak"] },
+        { h: "4. Toplama yöntemi ve hukuki sebepler", p: ["Kişisel verileriniz; web sitesindeki iletişim formu, e-posta, telefon ve yüz yüze görüşmeler aracılığıyla kısmen otomatik veya otomatik olmayan yollarla toplanır.", "Verileriniz KVKK'nın 5. maddesinde yer alan şu hukuki sebeplere dayanılarak işlenir: bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi, ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati ve gerekli hâllerde açık rızanız."] },
+        { h: "5. Kişisel verilerin aktarılması", p: ["Kişisel verileriniz, yukarıdaki amaçlarla sınırlı olarak ve KVKK'nın 8. ve 9. maddelerine uygun şekilde; iş ortaklarımıza ve tedarikçilerimize, barındırma, e-posta ve form iletimi gibi bilgi teknolojisi hizmeti aldığımız hizmet sağlayıcılara ve talep edilmesi hâlinde yetkili kamu kurum ve kuruluşlarına aktarılabilir.", "Web sitesinin barındırma ve form iletimi hizmetlerinde kullanılan sağlayıcıların sunucuları yurt dışında bulunabilir. Bu aktarımlar KVKK'nın 9. maddesinde öngörülen şartlara uygun olarak gerçekleştirilir."] },
+        { h: "6. Saklama süresi", p: ["Kişisel verileriniz, işleme amacının gerektirdiği süre ve ilgili mevzuatta öngörülen yasal saklama süreleri boyunca saklanır. Sürenin sona ermesiyle birlikte verileriniz silinir, yok edilir veya anonim hâle getirilir."] },
+        { h: "7. İlgili kişinin hakları", p: ["KVKK'nın 11. maddesi uyarınca Şirketimize başvurarak:"], list: ["Kişisel verilerinizin işlenip işlenmediğini öğrenme", "İşlenmişse buna ilişkin bilgi talep etme", "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme", "Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme", "Eksik veya yanlış işlenmişse düzeltilmesini isteme", "KVKK'nın 7. maddesi çerçevesinde silinmesini veya yok edilmesini isteme", "Düzeltme, silme ve yok etme işlemlerinin aktarılan üçüncü kişilere bildirilmesini isteme", "Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonucun ortaya çıkmasına itiraz etme", "Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme"] },
+        { h: "8. Başvuru yöntemi", p: ["Haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak yazılı şekilde {address} adresine veya {email} adresine e-posta ile iletebilirsiniz. Başvurunuzda kimliğinizi tespit edici bilgiler ile talebinizin açıkça belirtilmesi gerekir.", "Başvurularınız, talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. İşlemin ayrıca bir maliyet gerektirmesi hâlinde Kişisel Verileri Koruma Kurulu tarafından belirlenen tarife uygulanabilir."] },
+      ],
+    },
+    privacy: {
+      lead: "MHY Teknoloji web sitesini ziyaret ettiğinizde bilgilerinizin nasıl toplandığı, kullanıldığı ve korunduğu hakkında bilgilendirme.",
+      sections: [
+        { h: "1. Kapsam", p: ["Bu Gizlilik Politikası, mhyteknoloji.com alan adı üzerinden sunulan web sitesinin kullanımını kapsar. Kişisel verilerin işlenmesine ilişkin ayrıntılı bilgi için KVKK Aydınlatma Metni'ni inceleyebilirsiniz."] },
+        { h: "2. Topladığımız bilgiler", list: ["İletişim formu aracılığıyla bize ilettiğiniz ad soyad, firma adı, e-posta, telefon ve mesaj bilgileri", "E-posta veya telefon ile iletişime geçtiğinizde paylaştığınız bilgiler", "Barındırma altyapısı tarafından güvenlik amacıyla tutulan IP adresi ve erişim kayıtları gibi teknik bilgiler"] },
+        { h: "3. Bilgilerin kullanımı", p: ["Topladığımız bilgileri yalnızca taleplerinize yanıt vermek, teklif hazırlamak, hizmetlerimizi sunmak ve web sitesinin güvenliğini sağlamak amacıyla kullanırız. Bilgileriniz satılmaz, kiralanmaz ve izniniz olmadan pazarlama amacıyla üçüncü kişilerle paylaşılmaz."] },
+        { h: "4. Çerezler ve yerel depolama", p: ["Web sitemiz reklam, analiz veya takip amaçlı çerez kullanmaz. Açılış animasyonunun aynı oturumda tekrar gösterilmemesi için tarayıcınızın oturum depolama alanına yalnızca teknik bir işaret kaydedilir. Bu işaret kişisel veri içermez ve tarayıcı kapatıldığında silinir.", "Yazı tipleri ve görseller kendi sunucumuzdan sunulur; üçüncü taraf takip hizmeti kullanılmaz."] },
+        { h: "5. Üçüncü taraf hizmetler", p: ["Web sitesi barındırma hizmeti ve iletişim formunun e-posta ile iletilmesi için güvenilir hizmet sağlayıcılardan yararlanılır. Bu sağlayıcılar bilgilere yalnızca hizmetin sunulması için gereken ölçüde erişir. Sitemizden bağlantı verilen diğer web sitelerinin gizlilik uygulamalarından Şirketimiz sorumlu değildir."] },
+        { h: "6. Bilgi güvenliği", p: ["Web sitemiz HTTPS ile şifrelenmiş bağlantı üzerinden sunulur. Bilgilerinizi yetkisiz erişime, kayba ve kötüye kullanıma karşı korumak için makul teknik ve idari önlemler alınır. Bununla birlikte internet üzerinden yapılan hiçbir aktarımın tamamen güvenli olduğu garanti edilemez."] },
+        { h: "7. Haklarınız", p: ["Kişisel verilerinize ilişkin bilgi talep etme, düzeltme ve silme gibi haklarınızı KVKK Aydınlatma Metni'nde belirtilen yöntemle kullanabilirsiniz."] },
+        { h: "8. Değişiklikler ve iletişim", p: ["Bu politika gerektiğinde güncellenebilir. Güncel metin her zaman bu sayfada yayımlanır. Sorularınız için {email} adresinden veya {phone} numarasından bize ulaşabilirsiniz."] },
+      ],
+    },
   },
   services: [
     {
@@ -261,9 +285,33 @@ const en = {
     infoTitle: "Contact details",
   },
   legal: {
-    lead: "The final text of this page will be published after the company details are completed and approved by legal counsel.",
-    heads: "Sections the text will include",
-    items: ["Identity of the data controller", "Personal data processed and purposes", "Parties the data is transferred to", "Collection method and legal basis", "Rights of the data subject and how to apply"],
+    updated: "Last updated: December 2026",
+    kvkk: {
+      lead: "Information on how your personal data is processed under the Turkish Personal Data Protection Law No. 6698.",
+      sections: [
+        { h: "1. Data controller", p: ["This notice is issued by MHY Teknoloji (the \"Company\") as data controller under Article 10 of the Turkish Personal Data Protection Law No. 6698 (\"KVKK\").", "Address: {address} · Email: {email} · Phone: {phone}"] },
+        { h: "2. Personal data we process", p: ["When you contact us through our website, by email or by phone, we may process the following data:"], list: ["Identity data: first and last name", "Contact data: email address, phone number, company name", "Request data: the service you are interested in and the content of your message", "Transaction security data: IP address, browser and access logs"] },
+        { h: "3. Purposes of processing", list: ["Receiving and reviewing your quote and information requests and replying to you", "Planning and carrying out service and product supply", "Managing pre-contract and contract processes", "Carrying out communication activities", "Ensuring information security and preventing misuse", "Meeting legal obligations and requests from authorized bodies"] },
+        { h: "4. Collection method and legal basis", p: ["Your personal data is collected partly automatically or non-automatically through the website contact form, email, phone and face-to-face meetings.", "Your data is processed on the legal grounds set out in Article 5 of the KVKK: it is directly related to entering into or performing a contract, it is necessary for the Company to meet a legal obligation, it is necessary for the Company's legitimate interests provided that your fundamental rights are not harmed, and, where required, your explicit consent."] },
+        { h: "5. Transfer of personal data", p: ["Limited to the purposes above and in line with Articles 8 and 9 of the KVKK, your personal data may be transferred to our business partners and suppliers, to providers of IT services we use such as hosting, email and form delivery, and to authorized public bodies on request.", "Servers of the providers used for website hosting and form delivery may be located abroad. Such transfers are carried out in line with the conditions set out in Article 9 of the KVKK."] },
+        { h: "6. Retention period", p: ["Your personal data is kept for as long as the purpose of processing requires and for the retention periods set by applicable law. When that period ends, your data is deleted, destroyed or anonymized."] },
+        { h: "7. Your rights", p: ["Under Article 11 of the KVKK, you can apply to the Company to:"], list: ["Learn whether your personal data is processed", "Request information if it has been processed", "Learn the purpose of processing and whether it is used for that purpose", "Know the third parties in Turkey or abroad to whom it is transferred", "Request correction if it is incomplete or inaccurate", "Request deletion or destruction under Article 7 of the KVKK", "Request that correction, deletion or destruction be notified to third parties it was transferred to", "Object to a result against you that arises from analysis solely by automated systems", "Claim compensation if you suffer damage from unlawful processing"] },
+        { h: "8. How to apply", p: ["You can send requests about your rights in writing to {address} or by email to {email}, in line with the Communiqué on the Procedures and Principles of Application to the Data Controller. Your application must include information that identifies you and a clear statement of your request.", "Applications are concluded free of charge as soon as possible and within 30 days at the latest. If the process requires an additional cost, the fee set by the Personal Data Protection Board may apply."] },
+      ],
+    },
+    privacy: {
+      lead: "How your information is collected, used and protected when you visit the MHY Teknoloji website.",
+      sections: [
+        { h: "1. Scope", p: ["This Privacy Policy covers the use of the website served at the mhyteknoloji.com domain. For details on the processing of personal data, see the Privacy Notice (KVKK)."] },
+        { h: "2. Information we collect", list: ["The name, company name, email, phone and message details you send us through the contact form", "Information you share when you contact us by email or phone", "Technical information such as IP address and access logs kept by the hosting infrastructure for security"] },
+        { h: "3. How we use information", p: ["We use the information we collect only to answer your requests, prepare quotes, provide our services and keep the website secure. Your information is not sold, rented or shared with third parties for marketing without your permission."] },
+        { h: "4. Cookies and local storage", p: ["Our website does not use advertising, analytics or tracking cookies. Only a technical flag is saved in your browser's session storage so that the opening animation is not shown again in the same session. This flag contains no personal data and is removed when the browser is closed.", "Fonts and images are served from our own server; no third-party tracking service is used."] },
+        { h: "5. Third-party services", p: ["Trusted service providers are used to host the website and to deliver the contact form by email. These providers access information only as far as needed to provide the service. The Company is not responsible for the privacy practices of other websites linked from our site."] },
+        { h: "6. Information security", p: ["Our website is served over an encrypted HTTPS connection. Reasonable technical and administrative measures are taken to protect your information against unauthorized access, loss and misuse. However, no transfer over the internet can be guaranteed to be fully secure."] },
+        { h: "7. Your rights", p: ["You can use your rights, such as requesting information about, correcting or deleting your personal data, by the method described in the Privacy Notice (KVKK)."] },
+        { h: "8. Changes and contact", p: ["This policy may be updated when needed. The current text is always published on this page. For questions, contact us at {email} or {phone}."] },
+      ],
+    },
   },
   services: [
     {
