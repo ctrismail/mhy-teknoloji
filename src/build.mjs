@@ -25,7 +25,7 @@ const kicker = (t) => `<p class="kicker" data-rv>${t}</p>`;
 function render(L) {
   const b = L.lang === 'tr' ? '' : '../';
   const svc = Object.fromEntries(L.services.map((s) => [s.slug, s]));
-  const ph = (v) => v.startsWith('[') ? `<span class="ph">${v}</span>` : /^[^\s@]+@[^\s@]+$/.test(v) ? `<a href="mailto:${v}">${v}</a>` : v;
+  const ph = (v) => v.startsWith('[') ? `<span class="ph">${v}</span>` : /^[^\s@]+@[^\s@]+$/.test(v) ? `<a href="mailto:${v}">${v}</a>` : /^[+0-9 ]{10,}$/.test(v) ? `<a href="tel:+90${v.replace(/\D/g, '').replace(/^(90|0)/, '')}">${v}</a>` : v;
   const c = contact[L.lang];
   const { ui } = L;
 
