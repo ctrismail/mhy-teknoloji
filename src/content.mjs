@@ -1,7 +1,7 @@
 // All site copy, in Turkish (root) and English (/en/). Replace contact values before going live.
 export const contact = {
-  tr: { phone: "0542 411 68 67", email: "info@mhyteknoloji.com", address: "İstanbul", hours: "Hafta içi 09:00–18:00" },
-  en: { phone: "+90 542 411 68 67", email: "info@mhyteknoloji.com", address: "Istanbul, Türkiye", hours: "Weekdays 09:00–18:00" },
+  tr: { phone: "0542 411 68 67", email: "info@mhyteknoloji.com", address: "Gaziantep, Türkiye", hours: "Hafta içi 09:00–18:00" },
+  en: { phone: "+90 542 411 68 67", email: "info@mhyteknoloji.com", address: "Gaziantep, Türkiye", hours: "Weekdays 09:00–18:00" },
 };
 
 // Form posts are emailed to this endpoint. FormSubmit forwards them to the corporate mailbox;
