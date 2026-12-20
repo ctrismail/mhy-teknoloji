@@ -83,7 +83,9 @@ function render(L) {
 <meta property="og:image" content="${SITE}assets/photos/hero.jpg">
 <link rel="alternate" hreflang="tr" href="${SITE}${file}">
 <link rel="alternate" hreflang="en" href="${SITE}en/${file}">
-<link rel="icon" href="${b}assets/img/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="${b}assets/img/favicon.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="${b}assets/img/apple-touch-icon.png">
 <link rel="preload" href="${b}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}assets/site.css">
