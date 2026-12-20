@@ -417,3 +417,36 @@ const en = {
 };
 
 export const langs = { tr, en };
+
+// Search titles (shown in Google and browser tabs) and meta descriptions per page.
+// Keep titles under ~60 characters and descriptions around 140-160 characters.
+export const seo = {
+  tr: {
+    "index.html": ["MHY Teknoloji | Kurumsal IT ve Bulut Çözümleri, Gaziantep", "Gaziantep merkezli MHY Teknoloji; IT donanım tedariki, sunucu ve altyapı, bulut, colocation, özel yazılım ve sistem entegrasyonu hizmetleri sunar."],
+    "hizmetlerimiz.html": ["IT Hizmetleri: Donanım, Bulut, Sunucu, Yazılım | MHY Teknoloji", "Kurumsal IT donanım, bulut sunucu, colocation, sanallaştırma ve yedekleme, özel yazılım ve sistem entegrasyonu hizmetleri. Gaziantep ve tüm Türkiye."],
+    "it-donanim.html": ["Kurumsal IT Donanım ve Sunucu Tedariki | MHY Teknoloji", "Sunucu, depolama, ağ ve kullanıcı donanımlarında ihtiyaca uygun konfigürasyon ve tedarik. İşletmeniz için doğru donanımı birlikte planlayalım."],
+    "cloud.html": ["Bulut Sunucu ve Sanal Altyapı Çözümleri | MHY Teknoloji", "Esnek, ölçeklenebilir ve yönetilebilir bulut sunucu ve sanal altyapı çözümleri. İşletmenize uygun kaynak planlama, kurulum ve yönetim desteği."],
+    "colocation.html": ["Colocation ve Veri Merkezi Hizmetleri | MHY Teknoloji", "Sunucularınız için profesyonel veri merkezi ortamında kabinet, enerji ve bağlantı. Colocation ihtiyacınıza uygun çözüm için teklif alın."],
+    "server-altyapi.html": ["Sunucu, Sanallaştırma ve Yedekleme Çözümleri | MHY Teknoloji", "Sanallaştırma, depolama, yedekleme ve felaket kurtarma çözümleriyle performanslı, ölçeklenebilir ve sürekliliği destekleyen sunucu altyapısı."],
+    "yazilim.html": ["Özel Yazılım Geliştirme ve Otomasyon | MHY Teknoloji", "İş süreçlerinize özel web uygulamaları, iş akışı otomasyonu ve sistem entegrasyonları. İhtiyaç analizinden canlıya geçişe yazılım geliştirme."],
+    "sistem-entegrasyonu.html": ["Sistem Entegrasyonu ve BT Altyapı Uyumu | MHY Teknoloji", "Donanım, ağ, bulut ve yazılım bileşenlerinizi uyumlu çalışan tek bir bütüne dönüştüren sistem entegrasyonu hizmetleri: planlama, kurulum, devreye alma."],
+    "hakkimizda.html": ["Hakkımızda | MHY Teknoloji, Gaziantep", "MHY Teknoloji, Gaziantep merkezli bir teknoloji markasıdır. İşletmelerin IT altyapısı, bulut ve yazılım ihtiyaçlarına uçtan uca çözüm sunar."],
+    "iletisim.html": ["İletişim ve Teklif Al | MHY Teknoloji", "IT donanım, sunucu, bulut, colocation ve yazılım ihtiyaçlarınız için MHY Teknoloji'den teklif alın. Telefon: 0542 411 68 67, info@mhyteknoloji.com"],
+    "kvkk.html": ["KVKK Aydınlatma Metni | MHY Teknoloji", "MHY Teknoloji web sitesi ve iletişim formu kapsamında kişisel verilerin işlenmesine ilişkin 6698 sayılı KVKK aydınlatma metni."],
+    "gizlilik.html": ["Gizlilik Politikası | MHY Teknoloji", "MHY Teknoloji web sitesinde bilgilerin nasıl toplandığı, kullanıldığı ve korunduğuna ilişkin gizlilik politikası."],
+  },
+  en: {
+    "index.html": ["MHY Teknoloji | Enterprise IT and Cloud Solutions, Türkiye", "MHY Teknoloji, based in Gaziantep, Türkiye, offers IT hardware supply, server and infrastructure, cloud, colocation, custom software and system integration."],
+    "hizmetlerimiz.html": ["IT Services: Hardware, Cloud, Servers, Software | MHY Teknoloji", "Enterprise IT hardware, cloud servers, colocation, virtualization and backup, custom software and system integration services across Türkiye."],
+    "it-donanim.html": ["Enterprise IT Hardware and Server Supply | MHY Teknoloji", "Configuration and supply of servers, storage, networking and end-user hardware to fit your needs. Let us plan the right hardware for your business."],
+    "cloud.html": ["Cloud Servers and Virtual Infrastructure | MHY Teknoloji", "Flexible, scalable and manageable cloud servers and virtual infrastructure, with resource planning, setup and management support for your business."],
+    "colocation.html": ["Colocation and Data Center Services | MHY Teknoloji", "Cabinet space, power and connectivity for your servers in a professional data center environment. Request a quote for your colocation needs."],
+    "server-altyapi.html": ["Servers, Virtualization and Backup | MHY Teknoloji", "High-performance, scalable server infrastructure with virtualization, storage, backup and disaster recovery solutions that support business continuity."],
+    "yazilim.html": ["Custom Software Development and Automation | MHY Teknoloji", "Web applications, workflow automation and integrations built around your business processes, from needs analysis to go-live."],
+    "sistem-entegrasyonu.html": ["System Integration and IT Infrastructure | MHY Teknoloji", "System integration services that turn your hardware, network, cloud and software into one well-matched whole: planning, setup and commissioning."],
+    "hakkimizda.html": ["About Us | MHY Teknoloji, Gaziantep", "MHY Teknoloji is a technology brand based in Gaziantep, Türkiye, providing end-to-end solutions for business IT infrastructure, cloud and software needs."],
+    "iletisim.html": ["Contact and Get a Quote | MHY Teknoloji", "Get a quote from MHY Teknoloji for IT hardware, servers, cloud, colocation and software. Phone: +90 542 411 68 67, info@mhyteknoloji.com"],
+    "kvkk.html": ["Privacy Notice (KVKK) | MHY Teknoloji", "Notice on the processing of personal data under Turkish Law No. 6698 (KVKK) for the MHY Teknoloji website and contact form."],
+    "gizlilik.html": ["Privacy Policy | MHY Teknoloji", "How information is collected, used and protected on the MHY Teknoloji website."],
+  },
+};

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { langs, contact, brands, formEndpoint } from './content.mjs';
+import { langs, contact, brands, formEndpoint, seo } from './content.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const SITE = 'https://mhyteknoloji.com/';
@@ -22,12 +22,33 @@ const orbit = '<svg class="orbit" viewBox="0 0 1200 400" preserveAspectRatio="no
 const pic = (b, name, alt, { cls = '', eager = false, sizes = '100vw' } = {}) => `<picture class="${cls}"><source type="image/webp" srcset="${b}assets/photos/${name}-sm.webp 960w, ${b}assets/photos/${name}.webp 1920w" sizes="${sizes}"><img src="${b}assets/photos/${name}.jpg" srcset="${b}assets/photos/${name}-sm.jpg 960w, ${b}assets/photos/${name}.jpg 1920w" sizes="${sizes}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 const kicker = (t) => `<p class="kicker" data-rv>${t}</p>`;
 
+const pages = [];
+
 function render(L) {
   const b = L.lang === 'tr' ? '' : '../';
   const svc = Object.fromEntries(L.services.map((s) => [s.slug, s]));
   const ph = (v) => v.startsWith('[') ? `<span class="ph">${v}</span>` : /^[^\s@]+@[^\s@]+$/.test(v) ? `<a href="mailto:${v}">${v}</a>` : /^[+0-9 ]{10,}$/.test(v) ? `<a href="tel:+90${v.replace(/\D/g, '').replace(/^(90|0)/, '')}">${v}</a>` : v;
   const c = contact[L.lang];
   const { ui } = L;
+  const ld = (file, title, desc, pageUrl) => {
+    const home = `${SITE}${L.lang === 'tr' ? '' : 'en/'}`;
+    const s = svc[file.replace('.html', '')];
+    const crumbs = [[ui.home, home]];
+    if (s) crumbs.push([ui.services, `${home}hizmetlerimiz.html`]);
+    if (file !== 'index.html') crumbs.push([title, pageUrl]);
+    const graph = [
+      { '@type': 'ProfessionalService', '@id': `${SITE}#org`, name: 'MHY Teknoloji', url: SITE, logo: `${SITE}assets/img/icon-512.png`, image: `${SITE}assets/img/og.jpg`,
+        telephone: '+905424116867', email: c.email, address: { '@type': 'PostalAddress', addressLocality: 'Gaziantep', addressCountry: 'TR' },
+        areaServed: [{ '@type': 'City', name: 'Gaziantep' }, { '@type': 'Country', name: 'Türkiye' }],
+        openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
+        knowsAbout: L.services.map((x) => x.nav) },
+      { '@type': 'WebSite', '@id': `${SITE}#website`, url: SITE, name: 'MHY Teknoloji', inLanguage: ['tr-TR', 'en'], publisher: { '@id': `${SITE}#org` } },
+      { '@type': 'WebPage', '@id': `${pageUrl}#page`, url: pageUrl, name: title, description: desc, inLanguage: L.lang === 'tr' ? 'tr-TR' : 'en', isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${SITE}#org` } },
+    ];
+    if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+    if (s) graph.push({ '@type': 'Service', name: s.nav, description: s.short, serviceType: s.nav, provider: { '@id': `${SITE}#org` }, areaServed: { '@type': 'Country', name: 'Türkiye' }, url: pageUrl });
+    return { '@context': 'https://schema.org', '@graph': graph };
+  };
 
   const header = (cur, file) => `
 <a class="skip" href="#icerik">${ui.skip}</a>
@@ -68,21 +89,33 @@ function render(L) {
   <div class="wrap ft-end"><span>© 2026 MHY Teknoloji. ${ui.rights}</span><a href="${L.lang === 'tr' ? 'en/' : '../'}index.html" lang="${L.other}">${ui.langSwitch}</a></div>
 </footer>`;
 
-  const page = ({ file, title, desc, cur, body }) => writeFileSync(join(root, L.lang === 'tr' ? '' : 'en', file), `<!doctype html>
+  const page = ({ file, title, desc, cur, body, noindex = false }) => {
+    const [st, sd] = seo[L.lang][file] || [`${title} | MHY Teknoloji`, desc];
+    const url = (lang) => `${SITE}${lang === 'tr' ? '' : 'en/'}${file === 'index.html' ? '' : file}`;
+    writeFileSync(join(root, L.lang === 'tr' ? '' : 'en', file), `<!doctype html>
 <html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} | MHY Teknoloji</title>
-<meta name="description" content="${desc}">
-<meta name="theme-color" content="#03060C">
-<meta property="og:title" content="${title} | MHY Teknoloji">
-<meta property="og:description" content="${desc}">
+<title>${st}</title>
+<meta name="description" content="${sd}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(L.lang)}">
+<link rel="alternate" hreflang="tr" href="${url('tr')}">
+<link rel="alternate" hreflang="en" href="${url('en')}">
+<link rel="alternate" hreflang="x-default" href="${url('tr')}">`}
+<meta name="theme-color" content="#081120">
+<meta property="og:site_name" content="MHY Teknoloji">
+<meta property="og:title" content="${st}">
+<meta property="og:description" content="${sd}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="${url(L.lang)}">
 <meta property="og:locale" content="${L.locale}">
-<meta property="og:image" content="${SITE}assets/photos/hero.jpg">
-<link rel="alternate" hreflang="tr" href="${SITE}${file}">
-<link rel="alternate" hreflang="en" href="${SITE}en/${file}">
+<meta property="og:image" content="${SITE}assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MHY Teknoloji">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld(file, title, sd, url(L.lang)))}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="${b}assets/img/favicon.png" type="image/png" sizes="32x32">
 <link rel="manifest" href="/site.webmanifest">
@@ -97,6 +130,8 @@ function render(L) {
 </body>
 </html>
 `);
+    pages.push({ lang: L.lang, file, noindex });
+  };
 
   const pageHero = (img, alt, crumb, h1, lead) => `
 <section class="phero">
@@ -279,6 +314,10 @@ ${ctaBand}` });
   <div><h2 class="form-title">${L.form.title}</h2>${form('')}</div>
 </div></section>` });
 
+  // ---------- 404 ----------
+  if (L.lang === 'tr') page({ file: '404.html', title: 'Sayfa bulunamadı', desc: 'Aradığınız sayfa bulunamadı.', cur: '', noindex: true, body: pageHero('legal', '', 'Sayfa bulunamadı', 'Sayfa bulunamadı.', 'Aradığınız sayfa taşınmış veya kaldırılmış olabilir. / The page you are looking for may have moved or been removed.') + `
+<section class="sec light"><div class="wrap prose"><p><a class="btn" href="index.html">${ui.home}${arrow}</a> <a class="btn" href="en/index.html">Home${arrow}</a></p></div></section>` });
+
   // ---------- Legal ----------
   const fill = (t) => t.replace(/\{(email|phone|address)\}/g, (_, k) => ph(c[k]));
   [['kvkk.html', ui.kvkk, L.legal.kvkk], ['gizlilik.html', ui.privacy, L.legal.privacy]].forEach(([file, title, doc]) => page({
@@ -302,4 +341,32 @@ for (const dir of ['', 'en']) {
     writeFileSync(file, html);
   }
 }
+// GitHub Pages serves 404.html at any missing URL, also under /en/, so its links must be root-relative.
+{
+  const p = join(root, '404.html');
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/(href|src)="(?!https?:|\/|#|mailto:|tel:)([^"]+)"/g, '$1="/$2"').replace('href="/en/404.html"', 'href="/en/"').replace(/([\s"])(assets\/[^\s",]+)/g, (m, pre, rel) => pre + '/' + rel).replace(/"\/\/assets/g, '"/assets'));
+}
+
+// Sitemap with language alternates, and robots.txt pointing at it.
+const today = new Date().toISOString().slice(0, 10);
+const loc = (lang, file) => `${SITE}${lang === 'tr' ? '' : 'en/'}${file === 'index.html' ? '' : file}`;
+const prio = (file) => file === 'index.html' ? '1.0' : ['kvkk.html', 'gizlilik.html'].includes(file) ? '0.3' : file === 'iletisim.html' || file === 'hizmetlerimiz.html' ? '0.9' : '0.8';
+const urls = pages.filter((p) => !p.noindex).map(({ lang, file }) => `  <url>
+    <loc>${loc(lang, file)}</loc>
+    <lastmod>${today}</lastmod>
+    <priority>${prio(file)}</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="${loc('tr', file)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${loc('en', file)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${loc('tr', file)}"/>
+  </url>`).join('\n');
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
+</urlset>
+`);
+writeFileSync(join(root, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}sitemap.xml
+`);
 console.log('Build tamam: TR + EN');
