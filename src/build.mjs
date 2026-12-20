@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { langs, contact, brands, formEndpoint } from './content.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
-const SITE = 'https://www.mhyteknoloji.com/';
+const SITE = 'https://mhyteknoloji.com/';
 
 // Remove previously generated pages so renamed pages do not linger.
 for (const dir of [root, join(root, 'en')]) {
